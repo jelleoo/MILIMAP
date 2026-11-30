@@ -5,6 +5,7 @@ import {
   CheckCircle2,
   Clock,
   Database,
+  ExternalLink,
   FileWarning,
   FlaskConical,
   Link2,
@@ -12,10 +13,19 @@ import {
   MapPin,
   PlusCircle,
   RefreshCw,
+  RotateCw,
   ShieldAlert,
   Upload,
 } from 'lucide-react';
 import { formatKstDate, formatKstDateTime, getKstRefreshMeta, getPrimaryRefreshTimestamp } from '../lib/dateFormat';
+import {
+  formatWorkflowStatusLabel,
+  MANUAL_WORKFLOW_URLS,
+  type RefreshPhase,
+  type RefreshScope,
+  type RefreshStatusResponse,
+} from '../lib/opsRefreshClient';
+import { sanitizeHttpUrl } from '../lib/safeUrl';
 import type { BenefitReleaseApprovalRecord, OpsDashboardSnapshot } from '../types/ops';
 import { Badge, Button, Card, CardContent, CardDescription, CardHeader, CardTitle } from './ui/primitives';
 
@@ -28,6 +38,10 @@ interface OverviewViewProps {
   now?: Date;
   recordsByBusinessId: Record<string, BenefitReleaseApprovalRecord>;
   localCheckedCount: number;
+  refreshStatus?: RefreshStatusResponse | null;
+  refreshPhase?: RefreshPhase;
+  onTriggerRefresh?: (scope?: RefreshScope) => void;
+  onReloadSnapshot?: () => void;
   onOpenQueue: (filter: QueueTargetFilter, source?: QueueSourceTab) => void;
   onTriggerUpload: () => void;
   onEnableDemo: () => void;
@@ -52,6 +66,10 @@ export function OverviewView({
   now = new Date(),
   recordsByBusinessId,
   localCheckedCount,
+  refreshStatus = null,
+  refreshPhase = 'idle',
+  onTriggerRefresh,
+  onReloadSnapshot,
   onOpenQueue,
   onTriggerUpload,
   onEnableDemo,
@@ -96,6 +114,16 @@ export function OverviewView({
           ? 'phase5'
           : 'new-candidates';
 
+  const opsRun = refreshStatus?.workflows.ops ?? null;
+  const seedRun = refreshStatus?.workflows.seed ?? null;
+  const opsStatusMeta = formatWorkflowStatusLabel(opsRun);
+  const seedStatusMeta = formatWorkflowStatusLabel(seedRun);
+  const opsRunUrl = sanitizeHttpUrl(opsRun?.htmlUrl);
+  const seedRunUrl = sanitizeHttpUrl(seedRun?.htmlUrl);
+  const opsManualUrl = sanitizeHttpUrl(refreshStatus?.manualUrls.ops) ?? MANUAL_WORKFLOW_URLS.ops;
+  const seedManualUrl = sanitizeHttpUrl(refreshStatus?.manualUrls.seed) ?? MANUAL_WORKFLOW_URLS.seed;
+  const isRefreshing = refreshPhase !== 'idle';
+
   return (
     <div className="space-y-6">
       {isDemo && (
@@ -129,9 +157,41 @@ export function OverviewView({
               <span className="text-xs text-slate-500">({snapshotRefresh.relativeText})</span>
             )}
           </div>
-          <div className="inline-flex items-center gap-1.5 rounded-md border border-slate-200 bg-slate-50 px-2.5 py-1 text-[11px] font-medium text-slate-600">
-            <CalendarClock className="h-3.5 w-3.5 text-slate-500" />
-            정기 갱신: 매주 월요일 04:00 KST
+          <div className="flex flex-wrap items-center gap-2">
+            <div className="inline-flex items-center gap-1.5 rounded-md border border-slate-200 bg-slate-50 px-2.5 py-1 text-[11px] font-medium text-slate-600">
+              <CalendarClock className="h-3.5 w-3.5 text-slate-500" />
+              정기 갱신: 매주 월요일 04:00 KST
+            </div>
+            {onReloadSnapshot && (
+              <Button
+                size="sm"
+                variant="outline"
+                disabled={isRefreshing}
+                onClick={onReloadSnapshot}
+                title="서버에 저장된 최신 스냅샷 파일을 다시 불러옵니다."
+              >
+                <RotateCw className="h-3.5 w-3.5" />
+                화면 새로고침
+              </Button>
+            )}
+            {onTriggerRefresh && (
+              <Button
+                size="sm"
+                variant="primary"
+                disabled={isRefreshing}
+                onClick={() => onTriggerRefresh('all')}
+                title="공식 출처 점검(대시보드 갱신)과 dev에 승인된 최신 앱 시드 공개 배포 검증을 즉시 실행합니다."
+              >
+                <RefreshCw className={`h-3.5 w-3.5 ${isRefreshing ? 'animate-spin' : ''}`} />
+                {refreshPhase === 'triggering'
+                  ? '갱신 요청 중...'
+                  : refreshPhase === 'running'
+                    ? '갱신 실행 중...'
+                    : refreshPhase === 'reloading'
+                      ? '화면 반영 중...'
+                      : '지금 갱신'}
+              </Button>
+            )}
           </div>
         </div>
 
@@ -169,6 +229,76 @@ export function OverviewView({
               시드 v{seed.seedVersion} · {seed.totalCount.toLocaleString()}곳 반영
             </div>
           </div>
+        </div>
+
+        <div className="mt-3 rounded-lg border border-slate-200/80 bg-slate-50/40 p-3">
+          <div className="flex flex-wrap items-center justify-between gap-2">
+            <div className="text-[11px] font-semibold text-slate-700">
+              즉시 갱신 연동 파이프라인 (대시보드 + 승인된 앱 시드 동기화)
+            </div>
+            <div className="text-[11px] text-slate-500">
+              미승인 신규 출처는 자동 반영되지 않으며(ProductionAction=NONE), dev에 승인된 시드만 앱에 안전 배포됩니다.
+            </div>
+          </div>
+          <div className="mt-2.5 grid grid-cols-1 gap-2.5 md:grid-cols-2">
+            <div className="flex flex-wrap items-center justify-between gap-2 rounded-md border border-slate-200 bg-white px-3 py-2 text-xs">
+              <div>
+                <div className="font-medium text-slate-900">1. 공식 출처 점검 · 대시보드 갱신</div>
+                <div className="text-[11px] text-slate-500">
+                  {opsRun?.updatedAt || opsRun?.createdAt
+                    ? `최근 실행: ${formatKstDateTime(opsRun.updatedAt || opsRun.createdAt, { compact: true })}`
+                    : '매주 월요일 04:00 KST 자동 · 버튼 클릭 시 즉시 실행'}
+                </div>
+              </div>
+              <div className="flex items-center gap-2">
+                {refreshStatus?.available && refreshStatus.configured && (
+                  <Badge tone={opsStatusMeta.tone}>{opsStatusMeta.label}</Badge>
+                )}
+                <a
+                  href={opsRunUrl ?? opsManualUrl}
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  className="inline-flex items-center gap-1 text-[11px] font-medium text-slate-600 hover:text-slate-900 underline"
+                >
+                  {opsRunUrl ? '로그' : '수동 실행'}
+                  <ExternalLink className="h-3 w-3" />
+                </a>
+              </div>
+            </div>
+
+            <div className="flex flex-wrap items-center justify-between gap-2 rounded-md border border-slate-200 bg-white px-3 py-2 text-xs">
+              <div>
+                <div className="font-medium text-slate-900">2. 승인된 앱 시드 공개 배포 · 검증</div>
+                <div className="text-[11px] text-slate-500">
+                  {seedRun?.updatedAt || seedRun?.createdAt
+                    ? `최근 실행: ${formatKstDateTime(seedRun.updatedAt || seedRun.createdAt, { compact: true })}`
+                    : '버전 분리 경로(/v/버전/)로 사용 중인 앱과 충돌 없이 반영'}
+                </div>
+              </div>
+              <div className="flex items-center gap-2">
+                {refreshStatus?.available && refreshStatus.configured && (
+                  <Badge tone={seedStatusMeta.tone}>{seedStatusMeta.label}</Badge>
+                )}
+                <a
+                  href={seedRunUrl ?? seedManualUrl}
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  className="inline-flex items-center gap-1 text-[11px] font-medium text-slate-600 hover:text-slate-900 underline"
+                >
+                  {seedRunUrl ? '로그' : '수동 실행'}
+                  <ExternalLink className="h-3 w-3" />
+                </a>
+              </div>
+            </div>
+          </div>
+
+          {refreshStatus && (!refreshStatus.available || !refreshStatus.configured) && (
+            <div className="mt-2 rounded-md border border-amber-200 bg-amber-50/70 px-3 py-1.5 text-[11px] text-amber-900">
+              {!refreshStatus.available
+                ? '현재 로컬 미리보기 환경에서는 /api/refresh 함수가 실행되지 않습니다. 배포된 사이트에서 사용하거나 위 수동 실행 링크를 이용해 주세요.'
+                : 'Cloudflare Pages 환경 시크릿(GITHUB_DISPATCH_TOKEN)을 1회 등록하면 위 “지금 갱신” 버튼으로 바로 자동 실행됩니다.'}
+            </div>
+          )}
         </div>
       </Card>
 

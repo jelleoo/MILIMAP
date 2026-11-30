@@ -1,10 +1,12 @@
-import { useEffect, useMemo, useRef, useState } from 'react';
+import { useCallback, useEffect, useMemo, useRef, useState } from 'react';
 import {
   Activity,
   ClipboardCheck,
   Clock,
   Download,
+  ExternalLink,
   FlaskConical,
+  RefreshCw,
   ShieldCheck,
   Upload,
 } from 'lucide-react';
@@ -13,8 +15,18 @@ import { LedgerExportModal } from './components/LedgerExportModal';
 import { OverviewView, type QueueSourceTab, type QueueTargetFilter } from './components/OverviewView';
 import { ReviewQueueView, itemUniqueKey } from './components/ReviewQueueView';
 import { Badge, Button } from './components/ui/primitives';
-import { getKstRefreshMeta, getPrimaryRefreshTimestamp } from './lib/dateFormat';
+import { formatKstDateTime, getKstRefreshMeta, getPrimaryRefreshTimestamp } from './lib/dateFormat';
 import { createDemoSnapshot } from './lib/demoSnapshot';
+import {
+  fetchRefreshStatus,
+  hasActiveWorkflow,
+  MANUAL_WORKFLOW_URLS,
+  triggerOpsRefresh,
+  type RefreshPhase,
+  type RefreshScope,
+  type RefreshStatusResponse,
+  type WorkflowKey,
+} from './lib/opsRefreshClient';
 import { parseUploadedOpsJson } from './lib/snapshotParser';
 import type {
   BenefitReleaseApprovalRecord,
@@ -27,6 +39,31 @@ type ActiveTab = 'overview' | 'review-queue';
 const STORAGE_RECORDS_KEY = 'milimap_ops_approval_records_v1';
 const STORAGE_APPROVER_KEY = 'milimap_ops_approver_v1';
 const STORAGE_DRIFT_CHECKS_KEY = 'milimap_ops_drift_checks_v1';
+const REFRESH_POLL_INTERVAL_MS = 10_000;
+const REFRESH_POLL_TIMEOUT_MS = 10 * 60_000;
+const REFRESH_NEW_RUN_GRACE_MS = 35_000;
+const SNAPSHOT_RELOAD_ATTEMPTS = 5;
+const SNAPSHOT_RELOAD_DELAY_MS = 3_000;
+
+interface RefreshBannerState {
+  tone: 'info' | 'success' | 'warning' | 'error';
+  text: string;
+  showManualLinks?: boolean;
+}
+
+async function fetchServerSnapshot(): Promise<OpsDashboardSnapshot | null> {
+  const resp = await fetch('/ops-snapshot.json', { cache: 'no-store' });
+  if (!resp.ok) throw new Error(`HTTP ${resp.status}`);
+  const text = await resp.text();
+  const parsed = parseUploadedOpsJson(text);
+  return parsed.kind === 'snapshot' ? parsed.data : null;
+}
+
+function waitMs(ms: number): Promise<void> {
+  return new Promise((resolve) => {
+    window.setTimeout(resolve, ms);
+  });
+}
 
 const FALLBACK_MANIFEST = {
   manifestVersion: 1,
@@ -66,6 +103,11 @@ export function App() {
   });
   const [isDemo, setIsDemo] = useState(false);
   const [uploadNotice, setUploadNotice] = useState<{ tone: 'info' | 'error'; text: string } | null>(null);
+  const [refreshStatus, setRefreshStatus] = useState<RefreshStatusResponse | null>(null);
+  const [refreshPhase, setRefreshPhase] = useState<RefreshPhase>('idle');
+  const [refreshBanner, setRefreshBanner] = useState<RefreshBannerState | null>(null);
+  const pollTimerRef = useRef<number | null>(null);
+  const isMountedRef = useRef(true);
   const [isDragOver, setIsDragOver] = useState(false);
   const [exportModalOpen, setExportModalOpen] = useState(false);
   const [now, setNow] = useState<Date>(() => new Date());
@@ -112,26 +154,186 @@ export function App() {
     }
   });
 
+  const clearPollTimer = useCallback(() => {
+    if (pollTimerRef.current !== null) {
+      window.clearTimeout(pollTimerRef.current);
+      pollTimerRef.current = null;
+    }
+  }, []);
+
+  const reloadSnapshotWithRetries = useCallback(
+    async (baselineGeneratedAt: string): Promise<OpsDashboardSnapshot | null> => {
+      let latestLoaded: OpsDashboardSnapshot | null = null;
+      for (let attempt = 0; attempt < SNAPSHOT_RELOAD_ATTEMPTS; attempt += 1) {
+        if (!isMountedRef.current) return null;
+        try {
+          const loaded = await fetchServerSnapshot();
+          if (loaded) {
+            latestLoaded = loaded;
+            if (!baselineGeneratedAt || loaded.GeneratedAtUtc !== baselineGeneratedAt) {
+              return loaded;
+            }
+          }
+        } catch {
+          // Retry briefly while Cloudflare Pages edge cache propagates.
+        }
+        if (attempt < SNAPSHOT_RELOAD_ATTEMPTS - 1) {
+          await waitMs(SNAPSHOT_RELOAD_DELAY_MS);
+        }
+      }
+      return latestLoaded;
+    },
+    [],
+  );
+
+  const startPollingWorkflows = useCallback(
+    (
+      targets: WorkflowKey[],
+      baselineRunIds: Partial<Record<WorkflowKey, number | null>>,
+      baselineGeneratedAt: string,
+      startedAtMs: number,
+      consecutiveErrors = 0,
+    ) => {
+      clearPollTimer();
+      pollTimerRef.current = window.setTimeout(async () => {
+        if (!isMountedRef.current) return;
+
+        if (Date.now() - startedAtMs > REFRESH_POLL_TIMEOUT_MS) {
+          setRefreshPhase('idle');
+          setRefreshBanner({
+            tone: 'warning',
+            text: '갱신 작업이 예상보다 오래 걸리고 있습니다. GitHub Actions에서 진행 상태를 확인한 뒤 화면을 새로고침해 주세요.',
+            showManualLinks: true,
+          });
+          return;
+        }
+
+        try {
+          const latestStatus = await fetchRefreshStatus();
+          if (!isMountedRef.current) return;
+          setRefreshStatus(latestStatus);
+
+          if (!latestStatus.available || !latestStatus.ok) {
+            const nextErrors = consecutiveErrors + 1;
+            if (nextErrors >= 3) {
+              setRefreshPhase('idle');
+              setRefreshBanner({
+                tone: 'warning',
+                text: '실행 상태 조회가 일시적으로 지연되고 있습니다. 아래 링크에서 진행 상태를 확인해 주세요.',
+                showManualLinks: true,
+              });
+              return;
+            }
+            startPollingWorkflows(targets, baselineRunIds, baselineGeneratedAt, startedAtMs, nextErrors);
+            return;
+          }
+
+          const elapsedMs = Date.now() - startedAtMs;
+          const stillWaiting = targets.some((key) => {
+            const run = latestStatus.workflows[key];
+            if (run?.isActive) return true;
+            const prevId = baselineRunIds[key] ?? null;
+            const hasNewRun = run !== null && run.id !== prevId;
+            return !hasNewRun && elapsedMs < REFRESH_NEW_RUN_GRACE_MS;
+          });
+
+          if (stillWaiting || hasActiveWorkflow(latestStatus)) {
+            startPollingWorkflows(targets, baselineRunIds, baselineGeneratedAt, startedAtMs, 0);
+            return;
+          }
+
+          setRefreshPhase('reloading');
+          const updatedSnapshot = await reloadSnapshotWithRetries(baselineGeneratedAt);
+          if (!isMountedRef.current) return;
+
+          if (updatedSnapshot) {
+            setSnapshot(updatedSnapshot);
+            setIsDemo(false);
+            setSelectedKey(null);
+          }
+          setNow(new Date());
+          setRefreshPhase('idle');
+
+          const failedTarget = targets.some((key) => {
+            const conclusion = latestStatus.workflows[key]?.conclusion;
+            return conclusion === 'failure' || conclusion === 'timed_out';
+          });
+          if (failedTarget) {
+            setRefreshBanner({
+              tone: 'warning',
+              text: '즉시 갱신이 완료되었으나 일부 작업에 실패 기록이 있습니다. 아래 실행 로그와 점검 결과를 확인해 주세요.',
+              showManualLinks: true,
+            });
+          } else {
+            const stamp = updatedSnapshot?.GeneratedAtUtc
+              ? ` (${formatKstDateTime(updatedSnapshot.GeneratedAtUtc, { compact: true })})`
+              : '';
+            setRefreshBanner({
+              tone: 'success',
+              text: `즉시 갱신이 완료되어 최신 데이터를 화면에 반영했습니다${stamp}.`,
+            });
+          }
+        } catch {
+          if (!isMountedRef.current) return;
+          const nextErrors = consecutiveErrors + 1;
+          if (nextErrors >= 3) {
+            setRefreshPhase('idle');
+            setRefreshBanner({
+              tone: 'warning',
+              text: '갱신 상태 확인 중 통신 오류가 발생했습니다. 잠시 후 화면 새로고침으로 확인해 주세요.',
+              showManualLinks: true,
+            });
+            return;
+          }
+          startPollingWorkflows(targets, baselineRunIds, baselineGeneratedAt, startedAtMs, nextErrors);
+        }
+      }, REFRESH_POLL_INTERVAL_MS);
+    },
+    [clearPollTimer, reloadSnapshotWithRetries],
+  );
+
   useEffect(() => {
+    isMountedRef.current = true;
     let active = true;
-    fetch('/ops-snapshot.json', { cache: 'no-store' })
-      .then(async (resp) => {
-        if (!resp.ok) throw new Error(`HTTP ${resp.status}`);
-        return resp.text();
-      })
-      .then((text) => {
-        const parsed = parseUploadedOpsJson(text);
-        if (active && parsed.kind === 'snapshot') {
-          setSnapshot(parsed.data);
+
+    fetchServerSnapshot()
+      .then((loaded) => {
+        if (active && loaded) {
+          setSnapshot(loaded);
         }
       })
       .catch(() => {
         // Fallback baseline already initialized cleanly.
       });
+
+    fetchRefreshStatus()
+      .then((status) => {
+        if (!active) return;
+        setRefreshStatus(status);
+        if (status.available && hasActiveWorkflow(status)) {
+          const activeTargets: WorkflowKey[] = (['ops', 'seed'] as WorkflowKey[]).filter(
+            (key) => status.workflows[key]?.isActive,
+          );
+          if (activeTargets.length > 0) {
+            setRefreshPhase('running');
+            setRefreshBanner({
+              tone: 'info',
+              text: '현재 GitHub Actions에서 데이터 갱신이 진행 중입니다. 완료되면 최신 데이터를 자동으로 반영합니다.',
+            });
+            startPollingWorkflows(activeTargets, {}, '', Date.now());
+          }
+        }
+      })
+      .catch(() => {
+        // Refresh status endpoint is optional in local Vite preview.
+      });
+
     return () => {
       active = false;
+      isMountedRef.current = false;
+      clearPollTimer();
     };
-  }, []);
+  }, [clearPollTimer, startPollingWorkflows]);
 
   useEffect(() => {
     const timerId = window.setInterval(() => {
@@ -297,6 +499,118 @@ export function App() {
     });
   };
 
+  const handleReloadSnapshotOnly = async () => {
+    if (refreshPhase !== 'idle') return;
+    setRefreshPhase('reloading');
+    try {
+      const loaded = await fetchServerSnapshot();
+      if (!isMountedRef.current) return;
+      if (loaded) {
+        setSnapshot(loaded);
+        setIsDemo(false);
+        setSelectedKey(null);
+        setNow(new Date());
+        setRefreshBanner({
+          tone: 'info',
+          text: `저장된 최신 스냅샷을 다시 불러왔습니다 (${formatKstDateTime(loaded.GeneratedAtUtc, { compact: true })}).`,
+        });
+      }
+      const status = await fetchRefreshStatus().catch(() => null);
+      if (isMountedRef.current && status?.available) {
+        setRefreshStatus(status);
+      }
+    } catch {
+      if (!isMountedRef.current) return;
+      setRefreshBanner({
+        tone: 'error',
+        text: '스냅샷 파일을 다시 불러오지 못했습니다.',
+      });
+    } finally {
+      if (isMountedRef.current) {
+        setRefreshPhase('idle');
+      }
+    }
+  };
+
+  const handleTriggerRefresh = async (scope: RefreshScope = 'all') => {
+    if (refreshPhase !== 'idle') return;
+    const baselineGeneratedAt = snapshot.GeneratedAtUtc;
+    setRefreshPhase('triggering');
+    setRefreshBanner({
+      tone: 'info',
+      text: '공식 출처 점검(대시보드)과 승인된 앱 시드 공개 배포 검증을 요청하고 있습니다...',
+    });
+
+    try {
+      const result = await triggerOpsRefresh(scope);
+      if (!isMountedRef.current) return;
+
+      setRefreshStatus({
+        available: result.available,
+        ok: result.ok,
+        configured: result.configured,
+        checkedAtUtc: result.checkedAtUtc ?? new Date().toISOString(),
+        inProgress: result.triggered.length > 0 || result.alreadyRunning.length > 0,
+        workflows: result.workflows,
+        manualUrls: result.manualUrls,
+        code: result.code,
+        message: result.message,
+      });
+
+      if (!result.available || result.code === 'NOT_CONFIGURED' || !result.ok) {
+        setRefreshPhase('idle');
+        setRefreshBanner({
+          tone: result.code === 'NOT_CONFIGURED' || !result.available ? 'warning' : 'error',
+          text:
+            result.message ??
+            '즉시 갱신 요청에 실패했습니다. 아래 GitHub Actions 링크에서 수동 실행할 수 있습니다.',
+          showManualLinks: true,
+        });
+        return;
+      }
+
+      const activeTargets: WorkflowKey[] = [...new Set([...result.triggered, ...result.alreadyRunning])];
+      if (activeTargets.length === 0) {
+        setRefreshPhase('idle');
+        setRefreshBanner({
+          tone: 'warning',
+          text: '실행할 갱신 작업이 없습니다. GitHub Actions 상태를 확인해 주세요.',
+          showManualLinks: true,
+        });
+        return;
+      }
+
+      const baselineRunIds: Partial<Record<WorkflowKey, number | null>> = {
+        ops: result.workflows.ops?.id ?? null,
+        seed: result.workflows.seed?.id ?? null,
+      };
+
+      const partialFailureNote =
+        result.failed.length > 0
+          ? ` (일부 요청 실패: ${result.failed.map((f) => f.workflow).join(', ')})`
+          : '';
+      const alreadyNote =
+        result.alreadyRunning.length > 0 && result.triggered.length === 0
+          ? '이미 실행 중인 갱신 작업이 있어 완료될 때까지 대기합니다. '
+          : '즉시 갱신을 시작했습니다. ';
+
+      setRefreshPhase('running');
+      setRefreshBanner({
+        tone: 'info',
+        text: `${alreadyNote}공식 출처 점검과 앱 시드 검증이 끝나면 화면이 자동으로 새로고침됩니다 (보통 1~2분 소요).${partialFailureNote}`,
+      });
+      startPollingWorkflows(activeTargets, baselineRunIds, baselineGeneratedAt, Date.now());
+    } catch {
+      if (!isMountedRef.current) return;
+      setRefreshPhase('idle');
+      setRefreshBanner({
+        tone: 'error',
+        text: '갱신 요청 중 네트워크 오류가 발생했습니다. 잠시 후 다시 시도해 주세요.',
+        showManualLinks: true,
+      });
+    }
+  };
+
   return (
     <div
       className="min-h-screen bg-slate-50 text-slate-900"
@@ -443,6 +757,22 @@ export function App() {
                 </Badge>
               </div>
               <Button
+                variant="primary"
+                size="sm"
+                disabled={refreshPhase !== 'idle'}
+                onClick={() => void handleTriggerRefresh('all')}
+                title="공식 출처 4곳 즉시 점검 후 대시보드를 갱신하고, dev에 승인된 최신 앱 시드 공개 배포를 함께 검증·반영합니다."
+              >
+                <RefreshCw className={`h-3.5 w-3.5 ${refreshPhase !== 'idle' ? 'animate-spin' : ''}`} />
+                {refreshPhase === 'triggering'
+                  ? '갱신 요청 중...'
+                  : refreshPhase === 'running'
+                    ? '갱신 실행 중...'
+                    : refreshPhase === 'reloading'
+                      ? '화면 반영 중...'
+                      : '지금 갱신'}
+              </Button>
+              <Button
                 variant={isDemo ? 'primary' : 'outline'}
                 size="sm"
                 onClick={() => setIsDemo((prev) => !prev)}
@@ -462,6 +792,62 @@ export function App() {
           </header>
 
           <main className="flex-1 p-6">
+            {refreshBanner && (
+              <div
+                className={`mb-4 flex flex-wrap items-center justify-between gap-3 rounded-lg border px-4 py-2.5 text-xs ${
+                  refreshBanner.tone === 'error'
+                    ? 'border-red-300 bg-red-50 text-red-900'
+                    : refreshBanner.tone === 'warning'
+                      ? 'border-amber-300 bg-amber-50 text-amber-950'
+                      : refreshBanner.tone === 'success'
+                        ? 'border-emerald-300 bg-emerald-50 text-emerald-950'
+                        : 'border-blue-200 bg-blue-50 text-blue-900'
+                }`}
+              >
+                <div className="flex flex-wrap items-center gap-2">
+                  <span>{refreshBanner.text}</span>
+                  {refreshBanner.showManualLinks && (
+                    <span className="inline-flex flex-wrap items-center gap-2 font-medium">
+                      <a
+                        href={refreshStatus?.manualUrls.ops ?? MANUAL_WORKFLOW_URLS.ops}
+                        target="_blank"
+                        rel="noopener noreferrer"
+                        className="inline-flex items-center gap-1 underline"
+                      >
+                        대시보드 갱신 수동 실행
+                        <ExternalLink className="h-3 w-3" />
+                      </a>
+                      <a
+                        href={refreshStatus?.manualUrls.seed ?? MANUAL_WORKFLOW_URLS.seed}
+                        target="_blank"
+                        rel="noopener noreferrer"
+                        className="inline-flex items-center gap-1 underline"
+                      >
+                        앱 시드 배포 수동 실행
+                        <ExternalLink className="h-3 w-3" />
+                      </a>
+                    </span>
+                  )}
+                </div>
+                <div className="flex items-center gap-3">
+                  <button
+                    type="button"
+                    className="font-medium underline cursor-pointer"
+                    onClick={() => void handleReloadSnapshotOnly()}
+                  >
+                    스냅샷 다시 불러오기
+                  </button>
+                  <button
+                    type="button"
+                    className="font-medium underline cursor-pointer"
+                    onClick={() => setRefreshBanner(null)}
+                  >
+                    닫기
+                  </button>
+                </div>
+              </div>
+            )}
+
             {uploadNotice && (
               <div
                 className={`mb-4 flex items-center justify-between rounded-lg border px-4 py-2.5 text-xs ${
@@ -488,6 +874,10 @@ export function App() {
                 now={now}
                 recordsByBusinessId={recordsByBusinessId}
                 localCheckedCount={localCheckedCount}
+                refreshStatus={refreshStatus}
+                refreshPhase={refreshPhase}
+                onTriggerRefresh={(scope) => void handleTriggerRefresh(scope)}
+                onReloadSnapshot={() => void handleReloadSnapshotOnly()}
                 onOpenQueue={handleOpenQueue}
                 onTriggerUpload={() => fileInputRef.current?.click()}
                 onEnableDemo={() => setIsDemo(true)}

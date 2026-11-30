@@ -2,6 +2,7 @@ import { useEffect, useMemo, useRef, useState } from 'react';
 import {
   Activity,
   ClipboardCheck,
+  Clock,
   Download,
   FlaskConical,
   ShieldCheck,
@@ -12,6 +13,7 @@ import { LedgerExportModal } from './components/LedgerExportModal';
 import { OverviewView, type QueueSourceTab, type QueueTargetFilter } from './components/OverviewView';
 import { ReviewQueueView, itemUniqueKey } from './components/ReviewQueueView';
 import { Badge, Button } from './components/ui/primitives';
+import { getKstRefreshMeta, getPrimaryRefreshTimestamp } from './lib/dateFormat';
 import { createDemoSnapshot } from './lib/demoSnapshot';
 import { parseUploadedOpsJson } from './lib/snapshotParser';
 import type {
@@ -66,6 +68,7 @@ export function App() {
   const [uploadNotice, setUploadNotice] = useState<{ tone: 'info' | 'error'; text: string } | null>(null);
   const [isDragOver, setIsDragOver] = useState(false);
   const [exportModalOpen, setExportModalOpen] = useState(false);
+  const [now, setNow] = useState<Date>(() => new Date());
 
   const [recordsByBusinessId, setRecordsByBusinessId] = useState<Record<string, BenefitReleaseApprovalRecord>>(() => {
     try {
@@ -111,7 +114,7 @@ export function App() {
 
   useEffect(() => {
     let active = true;
-    fetch('/ops-snapshot.json')
+    fetch('/ops-snapshot.json', { cache: 'no-store' })
       .then(async (resp) => {
         if (!resp.ok) throw new Error(`HTTP ${resp.status}`);
         return resp.text();
@@ -127,6 +130,15 @@ export function App() {
       });
     return () => {
       active = false;
+    };
+  }, []);
+
+  useEffect(() => {
+    const timerId = window.setInterval(() => {
+      setNow(new Date());
+    }, 60_000);
+    return () => {
+      window.clearInterval(timerId);
     };
   }, []);
 
@@ -157,6 +169,14 @@ export function App() {
   const displayedSnapshot = useMemo(
     () => (isDemo ? createDemoSnapshot(snapshot.SeedBaseline) : snapshot),
     [isDemo, snapshot],
+  );
+  const primaryRefreshIso = useMemo(
+    () => getPrimaryRefreshTimestamp(displayedSnapshot),
+    [displayedSnapshot],
+  );
+  const headerRefreshMeta = useMemo(
+    () => getKstRefreshMeta(primaryRefreshIso, now),
+    [primaryRefreshIso, now],
   );
 
   const driftReviewItems = displayedSnapshot.WeeklyDrift?.reviewItems ?? [];
@@ -405,6 +425,23 @@ export function App() {
             </div>
 
             <div className="flex flex-wrap items-center gap-2">
+              <div
+                className="inline-flex items-center gap-2 rounded-lg border border-slate-200 bg-slate-50 px-2.5 py-1 text-xs text-slate-700"
+                title={
+                  headerRefreshMeta.valid
+                    ? `${headerRefreshMeta.formattedFull} (UTC: ${headerRefreshMeta.utcIso})`
+                    : '갱신 시각 기록 없음'
+                }
+              >
+                <Clock className="h-3.5 w-3.5 shrink-0 text-slate-500" />
+                <span className="text-slate-500">최근 갱신</span>
+                <span className="tabular-nums font-semibold text-slate-900">
+                  {headerRefreshMeta.formattedCompact}
+                </span>
+                <Badge tone={isDemo ? 'blue' : headerRefreshMeta.badgeTone}>
+                  {isDemo ? '예시 데이터' : headerRefreshMeta.badgeLabel}
+                </Badge>
+              </div>
               <Button
                 variant={isDemo ? 'primary' : 'outline'}
                 size="sm"
@@ -448,6 +485,7 @@ export function App() {
               <OverviewView
                 snapshot={displayedSnapshot}
                 isDemo={isDemo}
+                now={now}
                 recordsByBusinessId={recordsByBusinessId}
                 localCheckedCount={localCheckedCount}
                 onOpenQueue={handleOpenQueue}

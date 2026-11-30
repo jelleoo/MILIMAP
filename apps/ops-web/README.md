@@ -67,3 +67,21 @@ powershell -NoProfile -ExecutionPolicy Bypass -File tools/data/validate-benefit-
 - Cloudflare Zero Trust → **Access controls** → **Applications** → **Add an application (Self-hosted)**
 - **Public hostname:** Custom input으로 `milimap-ops-web.pages.dev` 입력
 - **Policy:** `Allow` + `Emails`에 팀 개발자 이메일만 추가 (기본 One-time PIN 인증으로 외부 접근 차단)
+
+---
+
+## 4. 관리자 페이지 내 "지금 갱신" 버튼 연동 (B안: 대시보드 + 앱 시드 동기화)
+
+상단 헤더 및 `최근 갱신 현황` 카드의 **지금 갱신** 버튼은 Cloudflare Pages Function(`/api/refresh`)을 통해 아래 두 GitHub Actions 워크플로를 `dev` 기준으로 즉시 실행합니다:
+
+1. `.github/workflows/weekly-benefit-drift-check.yml` (`fail_on_fetch_error=false`): 공식 출처 4곳을 즉시 점검해 `ops-snapshot.json`을 최신화하고 관리자 페이지를 재배포합니다. (`ProductionAction=NONE` 유지 — 미승인 신규 항목은 앱에 자동 반영되지 않음)
+2. `.github/workflows/deploy-public-benefit-seed.yml` (`bootstrap=false`): `dev`에 승인·반영된 최신 앱 시드(`milimap-data.pages.dev`) 공개 배포 및 해시 정합성을 검증·반영합니다. (버전별 분리 경로 `/v/<seedVersion>/` 사용으로 실행 중인 앱과 충돌하지 않음)
+
+### 원클릭 실행 1회 설정 (`GITHUB_DISPATCH_TOKEN`)
+1. GitHub → `Settings` → `Developer settings` → `Personal access tokens` → **Fine-grained tokens** 생성
+   - **Repository access:** `Only select repositories` → `jelleoo/MILIMAP`
+   - **Permissions → Repository permissions:** `Actions` = **Read and write** (그 외 권한 불필요)
+2. Cloudflare Dashboard → **Workers & Pages** → `milimap-ops-web` → **Settings** → **Variables and Secrets** → **Production**에 Secret 추가
+   - Name: `GITHUB_DISPATCH_TOKEN`
+   - Value: 위에서 발급한 Fine-grained PAT
+3. 저장 후 별도 재배포 없이 관리자 페이지의 **지금 갱신** 버튼이 즉시 활성화됩니다. (미등록 상태에서도 GitHub Actions 수동 실행 링크와 스냅샷 다시 불러오기 폴백이 동작합니다.)

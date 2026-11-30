@@ -177,6 +177,17 @@ InstitutionCode,BusinessName,RoadAddress,Phone,Category,RegionalOffice
     Assert-OpsSnapshotTrue (-not (Test-OpsSafeHttpUrl 'https://a.example | https://b.example')) 'Test-OpsSafeHttpUrl must reject pipe characters'
     Assert-OpsSnapshotTrue (-not (Test-OpsSafeHttpUrl 'https://a.example/foo bar')) 'Test-OpsSafeHttpUrl must reject whitespace'
 
+    # Benign detail differences are auto-resolved; real changes stay reviewable.
+    Assert-OpsSnapshotTrue (Test-OpsBenignPhoneDifference '' '-') 'Blank vs dash phone is benign'
+    Assert-OpsSnapshotTrue (Test-OpsBenignPhoneDifference '031-859-4600' '031 859 4600') 'Same phone digits are benign'
+    Assert-OpsSnapshotTrue (-not (Test-OpsBenignPhoneDifference '' '031-111-2222')) 'Newly published phone must stay reviewable'
+    Assert-OpsSnapshotTrue (-not (Test-OpsBenignPhoneDifference '031-111-2222' '031-333-4444')) 'Changed phone must stay reviewable'
+    Assert-OpsSnapshotTrue (Test-OpsBenignDiscountDifference '커트 5,000원' '커트 5,000원 할인 (커트 현금가 10,000원)') 'Suffix/parenthetical wording is benign'
+    Assert-OpsSnapshotTrue (Test-OpsBenignDiscountDifference '카드 5%, 현금 10%' '커트 카드 5% 할인 현금 10% 할인') 'Extra leading word is benign'
+    Assert-OpsSnapshotTrue (-not (Test-OpsBenignDiscountDifference '커트 5,000원' '커트 15,000원 할인')) 'Different amount must stay reviewable'
+    Assert-OpsSnapshotTrue (-not (Test-OpsBenignDiscountDifference '커트 20%' '커트 10% 할인')) 'Different rate must stay reviewable'
+    Assert-OpsSnapshotTrue (-not (Test-OpsBenignDiscountDifference '' '커트 3,000원')) 'Missing canonical discount must stay reviewable'
+
     $normCsvPath = Join-Path $tempRoot 'norm-canonical.csv'
     $normSeedPath = Join-Path $tempRoot 'norm-seed.json'
     $normOut = Join-Path $tempRoot 'norm-out.json'

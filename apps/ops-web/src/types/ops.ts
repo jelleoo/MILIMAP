@@ -73,6 +73,7 @@ export interface WeeklyBenefitDriftSummary {
   canonicalRowCount: number;
   automaticCanonicalMutation: boolean;
   productionAction?: string;
+  autoResolvedCount?: number;
   sources: WeeklyDriftSource[];
   reviewItems?: WeeklyDriftReviewItem[];
   newCandidates?: WeeklyDriftNewCandidate[];

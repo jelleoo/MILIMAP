@@ -114,8 +114,40 @@ function ConvertTo-OpsMatchKey {
     return "$normName|$normAddr"
 }
 
+function ConvertTo-OpsDetailCompareText {
+    param([AllowNull()][string]$Value)
+
+    if ([string]::IsNullOrWhiteSpace($Value)) { return '' }
+    $text = [regex]::Replace($Value, '</?[A-Za-z][^<>]{0,200}>', ' ')
+    $text = [regex]::Replace($text, '\([^)]*\)', '')
+    $text = $text -replace '할인', ''
+    return ([regex]::Replace($text, '[\s,.\-]', '')).ToLowerInvariant()
+}
+
+function Test-OpsBenignPhoneDifference {
+    param([AllowNull()][string]$CanonicalPhone, [AllowNull()][string]$OfficialPhone)
+
+    $canonicalDigits = if ($null -eq $CanonicalPhone) { '' } else { $CanonicalPhone -replace '\D', '' }
+    $officialDigits = if ($null -eq $OfficialPhone) { '' } else { $OfficialPhone -replace '\D', '' }
+    # Both sides carry no phone number ('' vs '-') or the digits are identical.
+    return ($canonicalDigits -ceq $officialDigits)
+}
+
+function Test-OpsBenignDiscountDifference {
+    param([AllowNull()][string]$CanonicalDiscount, [AllowNull()][string]$OfficialDiscount)
+
+    $canonical = ConvertTo-OpsDetailCompareText $CanonicalDiscount
+    $official = ConvertTo-OpsDetailCompareText $OfficialDiscount
+    if (-not $canonical -or -not $official) { return $false }
+    if ($canonical -ceq $official) { return $true }
+    # Official text only adds wording around the same claim; numbers must not be a substring of a larger number.
+    return [regex]::IsMatch($official, '(?<![0-9])' + [regex]::Escape($canonical) + '(?![0-9])')
+}
+
 function Read-OpsSiblingDriftReviewItems {
     param([Parameter(Mandatory)][string]$DriftSummaryJsonPath)
+
+    $script:OpsAutoResolvedDriftCount = 0
 
     $driftDir = Split-Path -Parent (Assert-ReleaseSafeFilePath -Path $DriftSummaryJsonPath)
     if ([string]::IsNullOrWhiteSpace($driftDir) -or -not (Test-Path -LiteralPath $driftDir -PathType Container)) {
@@ -204,6 +236,12 @@ function Read-OpsSiblingDriftReviewItems {
             $parsedRowNum = 0
             $rowNumVal = if ([int]::TryParse($rowNumText, [ref]$parsedRowNum)) { $parsedRowNum } else { $null }
             $name = Get-OpsDriftCsvCell $row '업소명'
+            if ($decision -ceq '상세정보 재확인 필요' -and
+                (Test-OpsBenignPhoneDifference (Get-OpsDriftCsvCell $row '기존전화번호') (Get-OpsDriftCsvCell $row '공식전화번호')) -and
+                (Test-OpsBenignDiscountDifference (Get-OpsDriftCsvCell $row '기존할인정보') (Get-OpsDriftCsvCell $row '공식할인정보'))) {
+                $script:OpsAutoResolvedDriftCount++
+                continue
+            }
             $cat = switch -CaseSensitive ($decision) {
                 '공식목록 미발견' { 'MISSING_IN_OFFICIAL' }
                 '주소 재확인 필요' { 'ADDRESS_RECHECK' }
@@ -244,6 +282,12 @@ function Read-OpsSiblingDriftReviewItems {
             $parsedRowNum = 0
             $rowNumVal = if ([int]::TryParse($rowNumText, [ref]$parsedRowNum)) { $parsedRowNum } else { $null }
             $name = Get-OpsDriftCsvCell $row '업소명'
+            if ($decision -ceq '상세정보 재확인 필요' -and
+                (Test-OpsBenignPhoneDifference (Get-OpsDriftCsvCell $row '기존전화번호') (Get-OpsDriftCsvCell $row '공식전화번호'))) {
+                # Paju's official table has no per-store discount, so only the phone can differ.
+                $script:OpsAutoResolvedDriftCount++
+                continue
+            }
             $cat = switch -CaseSensitive ($decision) {
                 '공식목록 미발견' { 'MISSING_IN_OFFICIAL' }
                 '주소 재확인 필요' { 'ADDRESS_RECHECK' }
@@ -561,6 +605,7 @@ function Build-OpsDashboardSnapshot {
             throw "OPS_SNAPSHOT_INVALID_WEEKLY_DRIFT: Unexpected contractType '$($driftObj.contractType)'"
         }
         $driftReviewItems = @(Read-OpsSiblingDriftReviewItems -DriftSummaryJsonPath $WeeklyDriftSummaryJson)
+        $driftAutoResolvedCount = [int]$script:OpsAutoResolvedDriftCount
         $driftNewCandidates = @(Read-OpsSiblingDriftNewCandidates -DriftSummaryJsonPath $WeeklyDriftSummaryJson)
         $weeklyDrift = [pscustomobject][ordered]@{
             contractType               = [string]$driftObj.contractType
@@ -569,6 +614,7 @@ function Build-OpsDashboardSnapshot {
             canonicalRowCount          = [int]$driftObj.canonicalRowCount
             automaticCanonicalMutation = [bool]$driftObj.automaticCanonicalMutation
             productionAction           = if ($driftObj.PSObject.Properties['productionAction']) { [string]$driftObj.productionAction } else { 'NONE' }
+            autoResolvedCount          = $driftAutoResolvedCount
             sources                    = @($driftObj.sources)
             reviewItems                = @($driftReviewItems)
             newCandidates              = @($driftNewCandidates)

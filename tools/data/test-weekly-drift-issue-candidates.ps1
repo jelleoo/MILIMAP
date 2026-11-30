@@ -29,6 +29,8 @@ try {
         throw 'Expected findings for mma, paju(new), and yangju(attachment)'
     }
     $mma = $initial | Where-Object { $_.source -ceq 'mma' } | Select-Object -First 1
+    if (@($mma.itemLines).Count -lt 1 -or @($mma.itemLines).Count -gt 40) { throw 'Issue candidate must carry 1..40 item lines' }
+    foreach ($line in @($mma.itemLines)) { if ($line -match '[`<>@\[\]|]' -or $line.Length -gt 160) { throw 'Issue item line must be sanitized plain text' } }
     $paju = $initial | Where-Object { $_.source -ceq 'paju' } | Select-Object -First 1
     $yangju = $initial | Where-Object { $_.source -ceq 'yangju' } | Select-Object -First 1
     if ($null -eq $mma -or $mma.candidateCount -ne 2 -or $null -eq $paju -or $paju.candidateCount -ne 1 -or $null -eq $yangju -or $yangju.candidateCount -ne 1) {

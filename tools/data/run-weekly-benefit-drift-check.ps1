@@ -28,7 +28,11 @@ function Normalize-WeeklyDriftClaimText {
     param([AllowNull()][string]$Value)
 
     if ([string]::IsNullOrWhiteSpace($Value)) { return '' }
-    return ([regex]::Replace($Value.Trim(), '\s+', ' ')).Trim()
+    # Cosmetic-only differences (HTML remnants, leading list bullets, whitespace) are not content drift.
+    $text = [regex]::Replace($Value, '</?[A-Za-z][^<>]{0,200}>', ' ')
+    $text = [Net.WebUtility]::HtmlDecode($text)
+    $text = [regex]::Replace($text.Trim(), '^(?:[-\u2022\u00B7*]\s+)+', '')
+    return ([regex]::Replace($text, '\s+', ' ')).Trim()
 }
 
 function Normalize-WeeklyDriftPhone {
@@ -136,6 +140,13 @@ function Compare-WeeklyMmaMetroToCanonical {
         }
     }
 
+    $allCanonicalKeys = [Collections.Generic.HashSet[string]]::new([StringComparer]::Ordinal)
+    foreach ($anyRow in @($CanonicalRows)) {
+        $anyName = Normalize-WeeklyDriftIdentityPart (Get-WeeklyDriftField -Item $anyRow -CandidateNames @('업소명'))
+        $anyAddr = Normalize-WeeklyDriftIdentityPart (Get-WeeklyDriftField -Item $anyRow -CandidateNames @('소재지도로명주소'))
+        if ($anyName -and $anyAddr) { [void]$allCanonicalKeys.Add("$anyName|$anyAddr") }
+    }
+    $crossSourceDuplicateCount = 0
     $liveMetroItems = [Collections.Generic.List[object]]::new()
     $liveCds = [Collections.Generic.HashSet[string]]::new([StringComparer]::Ordinal)
     $liveKeys = [Collections.Generic.HashSet[string]]::new([StringComparer]::Ordinal)
@@ -212,6 +223,9 @@ function Compare-WeeklyMmaMetroToCanonical {
                     })
                 }
             }
+        } elseif ($key -ne '|' -and $allCanonicalKeys.Contains($key)) {
+            # Already registered through another official source (for example a municipality list).
+            $crossSourceDuplicateCount++
         } else {
             $newCandidates.Add([pscustomobject][ordered]@{
                 InstitutionCode = $cd
@@ -264,6 +278,7 @@ function Compare-WeeklyMmaMetroToCanonical {
         matchedCount = $matchedCount
         changedCount = $changedCandidates.Count
         newCandidateCount = $newCandidates.Count
+        crossSourceDuplicateCount = $crossSourceDuplicateCount
         missingCanonicalCount = $missingCanonical.Count
         changedCandidates = @($changedCandidates)
         newCandidates = @($newCandidates)

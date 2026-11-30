@@ -177,7 +177,10 @@ jobs:
               "Existing review issue $($candidate.source) $existingUrl" >> $env:GITHUB_STEP_SUMMARY
               continue
             }
-            $body = "공식 출처 점검에서 검토 후보 $([int]$candidate.candidateCount)건을 확인했습니다.`n`n실행 및 검토 자료 $runUrl`n`nProductionAction=NONE"
+            $checklist = (@($candidate.itemLines) | ForEach-Object { "- [ ] $_" }) -join "`n"
+            $remaining = [int]$candidate.candidateCount - @($candidate.itemLines).Count
+            if ($remaining -gt 0) { $checklist += "`n- 외 $remaining건 (실행 자료의 CSV 참고)" }
+            $body = "공식 출처 점검에서 직접 확인이 필요한 후보 $([int]$candidate.candidateCount)건을 확인했습니다. 표기 차이 등 자동으로 해소된 항목은 제외했습니다.`n`n$checklist`n`n실행 및 검토 자료 $runUrl`n`nProductionAction=NONE (정본·시드 자동 수정 없음)"
             $url = & gh api --method POST $endpoint -f "title=$title" -f "body=$body" --jq '.html_url'
             if ($LASTEXITCODE -ne 0) { throw "Could not create review issue for $($candidate.source)" }
             "Created review issue $($candidate.source) $url" >> $env:GITHUB_STEP_SUMMARY

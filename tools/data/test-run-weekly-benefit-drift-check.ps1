@@ -277,4 +277,18 @@ if (-not $unsafeRejected) {
     throw 'Expected Assert-WeeklyOutputSafePath to reject output path inside data/'
 }
 
+# 2b. Cosmetic normalization and cross-source duplicate suppression
+Assert-WeeklyEqual (Normalize-WeeklyDriftClaimText '- 서비스 이용료의 10% 할인') '서비스 이용료의 10% 할인' 'Leading dash bullet must be ignored'
+Assert-WeeklyEqual (Normalize-WeeklyDriftClaimText '홈페이지 https://a.example.kr</a> 안내') '홈페이지 https://a.example.kr 안내' 'Stray HTML tags must be ignored'
+Assert-WeeklyEqual (Normalize-WeeklyDriftClaimText '10% - 20% 할인') '10% - 20% 할인' 'Inner dash must be preserved'
+$xCanonical = @([pscustomobject]@{ '업소명' = '타출처가게'; '소재지도로명주소' = '경기도 동두천시 평화로 1'; '출처유형' = '지자체 공식 자료'; '출처URL' = 'https://www.ddc.go.kr/x'; '비고' = ''; '혜택상태' = '이용 가능'; 'businessId' = 'b1' })
+$xLive = @(
+    [pscustomobject]@{ udgigwan_cd = '9001'; udae_ggm = '타출처가게'; addr = '경기도 동두천시 평화로 1'; udggeopjong_gbnm = '음식점'; hyhaeje_yn = '' },
+    [pscustomobject]@{ udgigwan_cd = '9002'; udae_ggm = '진짜신규'; addr = '서울특별시 강남구 테헤란로 2'; udggeopjong_gbnm = '음식점'; hyhaeje_yn = '' }
+)
+$xDrift = Compare-WeeklyMmaMetroToCanonical -LiveItems $xLive -CanonicalRows $xCanonical
+Assert-WeeklyEqual $xDrift.newCandidateCount 1 'Store already in canonical via another source must not be a new candidate'
+Assert-WeeklyEqual $xDrift.crossSourceDuplicateCount 1 'Cross-source duplicate must be counted'
+Assert-WeeklyEqual $xDrift.newCandidates[0].BusinessName '진짜신규' 'Only the genuinely new store remains'
+
 Write-Output 'PASS: weekly benefit drift check tests'

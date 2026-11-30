@@ -2,8 +2,10 @@
 
 이 문서는 팀원과 Codex가 저장소를 clone한 뒤 가장 먼저 확인하는 현재 개발 진입점입니다.
 
-## 최신 `dev` 상태 (2026-11-29)
+## 최신 `dev` 상태 (2026-11-30)
 
+- **공식 출처 정본·번들 시드 확장 (`seedVersion 16`, 2026-11-30):**
+  - 4개 공식 출처(병무청 나라사랑가게 수도권 · 양주시 최신 XLSX · 동두천시 · 파주시) 신규분 중 공공 DB(소상공인 상가정보 SDSC2 51건 · 행정안전부 위치정보요약DB 22건) 및 네이버 API Hub(4건)·다중 API 교차검증을 통과한 **77건**을 정본(`1,298` → `1,375`건)과 Android 번들 시드(`seedVersion 15 → 16`, `1,187` → `1,264`건; `PUBLIC_EVIDENCE` 961 + `LOCAL_GOV` 303; 정확 핀 `1,247`건 `98.7%`)에 승격 반영(카카오 좌표 저장 0건; 출처 간 중복 4건 및 미검증 84건 보류).
 - **공개 원격 시드 호스팅 라이브 완료 및 주간 드리프트 파이프라인 보강 (`seedVersion 15`, PR #257~#259):**
   - 공개 원격 시드(`https://milimap-data.pages.dev`, Cloudflare Pages Direct Upload, `production_branch=dev`) 배포 및 검증 완료: `/benefits.seed.manifest.json` (`no-cache`), `/v/15/benefits.seed.json`, `/v/15/manual_benefits_seed.json` (`immutable`, 로컬 자산과 `SHA-256-LF-UTF8` 일치).
   - `.github/workflows/deploy-public-benefit-seed.yml` 자동 배포 구성(`MILIMAP_PUBLIC_SEED_ENABLED=false` kill switch 유지; 소유자 전용 `public-benefit-seed` Environment 구성 전까지 저장소 시크릿 폴백). 상세 계약: [`docs/design/remote-seed-ota.md`](design/remote-seed-ota.md)
@@ -41,11 +43,11 @@
 ## 현재 기준선
 
 - 개발 기준 브랜치: `dev`
-- 기준일: 2026-11-29
-- current dev baseline: `677026204f065ac14c316450756ef5b6d69934c3` (PR #257~#259 공개 시드 배포·주간 드리프트·ops-web 보강 반영; `seedVersion 15`)
-- 정본 CSV (`data/canonical/capital-area-military-benefits.csv`): `1,298`건 (23열 + `businessId`)
-- Android 번들 시드 (`apps/android/app/src/main/assets/benefits.seed.json`, `benefits.seed.manifest.json`): `seedVersion: 15`, `1,187`건 (전부 `ACTIVE`; `PUBLIC_EVIDENCE` 926건 + `LOCAL_GOV` 261건)
-- 지도 핀 커버리지: `1,170`건 (`98.6%`), 좌표 미확정 `17`건 (`1.4%`)
+- 기준일: 2026-11-30
+- current dev baseline: `dc48944` 이후 `seedVersion 16` 반영 (PR #257~#261 공개 시드·주간 드리프트·ops-web KST 표기 반영)
+- 정본 CSV (`data/canonical/capital-area-military-benefits.csv`): `1,375`건 (23열 + `businessId`)
+- Android 번들 시드 (`apps/android/app/src/main/assets/benefits.seed.json`, `benefits.seed.manifest.json`): `seedVersion: 16`, `1,264`건 (전부 `ACTIVE`; `PUBLIC_EVIDENCE` 961건 + `LOCAL_GOV` 303건)
+- 지도 핀 커버리지: `1,247`건 (`98.7%`), 좌표 미확정 `17`건 (`1.3%`)
 - 역사적 기준선:
   - Phase 1 code baseline: `97d6070113196e922fb76af7508314b6eda8e7b7` (PR #34, #36, #37, #39, #41, #42)
   - Phase 2 Task 6 merge baseline: `d43c00ee07b471a55ed7ece4abecc1dc242ed8ce` (Issue #43 / PR #50)

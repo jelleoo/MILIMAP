@@ -6,8 +6,8 @@ $repoRoot = Split-Path (Split-Path $PSScriptRoot -Parent) -Parent
 $canonicalPath = Join-Path $repoRoot 'data/canonical/capital-area-military-benefits.csv'
 $rows = @(Import-Csv -LiteralPath $canonicalPath -Encoding utf8)
 
-if ($rows.Count -ne 1298) {
-    throw "Canonical row count changed (expected 1298, actual $($rows.Count))"
+if ($rows.Count -ne 1375) {
+    throw "Canonical row count changed (expected 1375, actual $($rows.Count))"
 }
 
 $missing = @($rows | Where-Object {

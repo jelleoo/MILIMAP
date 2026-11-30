@@ -1,7 +1,9 @@
 import {
   AlertTriangle,
   ArrowRight,
+  CalendarClock,
   CheckCircle2,
+  Clock,
   Database,
   FileWarning,
   FlaskConical,
@@ -13,6 +15,7 @@ import {
   ShieldAlert,
   Upload,
 } from 'lucide-react';
+import { formatKstDate, formatKstDateTime, getKstRefreshMeta, getPrimaryRefreshTimestamp } from '../lib/dateFormat';
 import type { BenefitReleaseApprovalRecord, OpsDashboardSnapshot } from '../types/ops';
 import { Badge, Button, Card, CardContent, CardDescription, CardHeader, CardTitle } from './ui/primitives';
 
@@ -22,6 +25,7 @@ export type QueueSourceTab = 'drift' | 'new-candidates' | 'backlog' | 'phase5';
 interface OverviewViewProps {
   snapshot: OpsDashboardSnapshot;
   isDemo: boolean;
+  now?: Date;
   recordsByBusinessId: Record<string, BenefitReleaseApprovalRecord>;
   localCheckedCount: number;
   onOpenQueue: (filter: QueueTargetFilter, source?: QueueSourceTab) => void;
@@ -45,6 +49,7 @@ function sourceStatusBadge(status: string) {
 export function OverviewView({
   snapshot,
   isDemo,
+  now = new Date(),
   recordsByBusinessId,
   localCheckedCount,
   onOpenQueue,
@@ -52,6 +57,8 @@ export function OverviewView({
   onEnableDemo,
 }: OverviewViewProps) {
   const { SeedBaseline: seed, WeeklyDrift: drift, ReviewQueue: queue, CanonicalBacklog: backlog } = snapshot;
+  const primaryRefreshIso = getPrimaryRefreshTimestamp(snapshot);
+  const snapshotRefresh = getKstRefreshMeta(primaryRefreshIso, now);
   const rawPinPct = seed.totalCount > 0 ? (seed.exactPinCount / seed.totalCount) * 100 : 0;
   const pinPct = rawPinPct.toFixed(1);
   const clampedPinPct = Math.min(100, Math.max(0, rawPinPct));
@@ -108,6 +115,62 @@ export function OverviewView({
           </Button>
         </div>
       )}
+
+      {/* Dedicated Last Refreshed Status Card */}
+      <Card className="p-4">
+        <div className="flex flex-wrap items-center justify-between gap-2">
+          <div className="flex flex-wrap items-center gap-2">
+            <Clock className="h-4 w-4 text-slate-600" />
+            <span className="text-xs font-semibold text-slate-900">최근 갱신 현황</span>
+            <Badge tone={isDemo ? 'blue' : snapshotRefresh.badgeTone}>
+              {isDemo ? '예시 데이터' : snapshotRefresh.badgeLabel}
+            </Badge>
+            {!isDemo && snapshotRefresh.relativeText && (
+              <span className="text-xs text-slate-500">({snapshotRefresh.relativeText})</span>
+            )}
+          </div>
+          <div className="inline-flex items-center gap-1.5 rounded-md border border-slate-200 bg-slate-50 px-2.5 py-1 text-[11px] font-medium text-slate-600">
+            <CalendarClock className="h-3.5 w-3.5 text-slate-500" />
+            정기 갱신: 매주 월요일 04:00 KST
+          </div>
+        </div>
+
+        <div className="mt-3 grid grid-cols-1 gap-3 md:grid-cols-3">
+          <div className="rounded-lg border border-slate-200/80 bg-slate-50/70 px-3.5 py-2.5">
+            <div className="text-[11px] font-medium text-slate-500">대시보드 마지막 갱신 (KST)</div>
+            <div className="mt-1 tabular-nums text-sm font-semibold text-slate-900">
+              {snapshotRefresh.formattedFull}
+            </div>
+            <div className="mt-0.5 text-[11px] text-slate-500">
+              {snapshotRefresh.valid
+                ? `UTC 기준 ${snapshotRefresh.utcIso}`
+                : '스냅샷 갱신 시각을 불러오지 못했습니다.'}
+            </div>
+          </div>
+
+          <div className="rounded-lg border border-slate-200/80 bg-slate-50/70 px-3.5 py-2.5">
+            <div className="text-[11px] font-medium text-slate-500">공식 출처 자동 점검 (KST)</div>
+            <div className="mt-1 tabular-nums text-sm font-semibold text-slate-900">
+              {drift ? formatKstDateTime(drift.generatedAtUtc) : '미연결'}
+            </div>
+            <div className="mt-0.5 text-[11px] text-slate-500">
+              {drift
+                ? `점검 대상 ${driftSources.length}곳 중 ${okSourceCount}곳 정상${changedSourceCount > 0 ? ` · 변경 ${changedSourceCount}` : ''}${failedSourceCount > 0 ? ` · 실패 ${failedSourceCount}` : ''}`
+                : '자동 점검 리포트가 연결되면 점검 시각이 표시됩니다.'}
+            </div>
+          </div>
+
+          <div className="rounded-lg border border-slate-200/80 bg-slate-50/70 px-3.5 py-2.5">
+            <div className="text-[11px] font-medium text-slate-500">앱 배포 데이터 기준 (KST)</div>
+            <div className="mt-1 tabular-nums text-sm font-semibold text-slate-900">
+              {formatKstDateTime(seed.generatedAt)}
+            </div>
+            <div className="mt-0.5 text-[11px] text-slate-500">
+              시드 v{seed.seedVersion} · {seed.totalCount.toLocaleString()}곳 반영
+            </div>
+          </div>
+        </div>
+      </Card>
 
       {/* Intuitive Connection Status Buttons */}
       <Card className="p-4">
@@ -230,7 +293,9 @@ export function OverviewView({
                 연결 완료 · 현재 직접 확인이 필요한 항목이 0건입니다
               </h2>
               <p className="text-xs text-emerald-800">
-                {drift ? `공식 출처 최근 점검: ${drift.generatedAtUtc}` : '모든 연결된 데이터가 정상 상태입니다.'}
+                {drift
+                  ? `공식 출처 최근 점검: ${formatKstDateTime(drift.generatedAtUtc)}`
+                  : '모든 연결된 데이터가 정상 상태입니다.'}
               </p>
             </div>
           </div>
@@ -245,7 +310,9 @@ export function OverviewView({
             <div className="space-y-1.5">
               <div className="flex items-center gap-2">
                 <Badge tone="neutral">기본 데이터만 로드됨</Badge>
-                <span className="text-xs text-slate-500">생성 시각: {snapshot.GeneratedAtUtc || '-'}</span>
+                <span className="text-xs text-slate-500">
+                  생성 시각: {formatKstDateTime(snapshot.GeneratedAtUtc)}
+                </span>
               </div>
               <h2 className="text-base font-semibold text-slate-900">
                 아직 자동 점검 리포트가 연결되지 않았습니다
@@ -285,7 +352,7 @@ export function OverviewView({
               <Badge tone="blue">버전 v{seed.seedVersion}</Badge>
             </div>
             <p className="text-xs text-slate-500">
-              정본 {backlog ? `${backlog.Summary.CanonicalTotalCount.toLocaleString()}곳 중` : ''} 실운영 반영 · {seed.generatedAt.slice(0, 10)}
+              정본 {backlog ? `${backlog.Summary.CanonicalTotalCount.toLocaleString()}곳 중` : ''} 실운영 반영 · {formatKstDate(seed.generatedAt)}
             </p>
           </CardContent>
         </Card>
@@ -368,7 +435,7 @@ export function OverviewView({
             <CardTitle>공식 사이트별 최신 점검 결과</CardTitle>
             <CardDescription>
               {drift
-                ? `최근 자동 점검: ${drift.generatedAtUtc} · 전체 정본 ${drift.canonicalRowCount.toLocaleString()}건과 대조`
+                ? `최근 자동 점검: ${formatKstDateTime(drift.generatedAtUtc)} · 전체 정본 ${drift.canonicalRowCount.toLocaleString()}건과 대조`
                 : '공식 출처 자동 점검 리포트를 불러오면 병무청·동두천·파주·양주 결과가 표시됩니다.'}
             </CardDescription>
           </div>

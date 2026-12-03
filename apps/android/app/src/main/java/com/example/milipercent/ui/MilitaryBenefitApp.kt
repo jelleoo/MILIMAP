@@ -202,7 +202,7 @@ private fun AppBottomBar(destination: AppDestination, onNavigate: (AppDestinatio
 }
 
 @Composable
-private fun DiscoverScreen(
+internal fun DiscoverScreen(
     state: MiliSpotUiState,
     onNavigate: (AppDestination) -> Unit,
     onSearchTextChanged: (String) -> Unit,
@@ -460,7 +460,7 @@ private fun FloatingSearchBar(
                     onValueChange = onSearchTextChanged,
                     modifier = Modifier.fillMaxWidth().testTag("benefit_search"),
                     singleLine = true,
-                    textStyle = TextStyle(
+                    textStyle = TextStyle(fontFamily = com.example.milipercent.ui.WantedSans,
                         color = Navy,
                         fontSize = 14.sp,
                         fontWeight = FontWeight.Medium,

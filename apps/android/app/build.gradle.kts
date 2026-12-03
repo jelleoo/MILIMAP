@@ -50,6 +50,8 @@ android {
         )
         manifestPlaceholders["naverMapNcpKeyId"] =
             localProperties.getProperty("NAVER_MAP_NCP_KEY_ID", "MISSING_NCP_KEY_ID")
+        buildConfigField("String", "SUPABASE_URL", buildConfigString(localProperties.getProperty("SUPABASE_URL", "")))
+        buildConfigField("String", "SUPABASE_PUBLISHABLE_KEY", buildConfigString(localProperties.getProperty("SUPABASE_PUBLISHABLE_KEY", "")))
     }
 
     buildTypes {

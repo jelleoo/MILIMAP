@@ -24,10 +24,14 @@
 | `NAVER_MAP_NCP_KEY_ID` | 네이버 클라우드 Maps Client ID |
 | `MMA_API_URL` | 병무청 나라사랑가게 API 주소 |
 | `MMA_SERVICE_KEY` | 공공데이터포털 서비스 키 |
+| `SUPABASE_URL` | 공유 기능용 프로젝트 URL (선택) |
+| `SUPABASE_PUBLISHABLE_KEY` | 공유 기능용 공개 Publishable key (선택, Secret key 금지) |
 
 네이버 클라우드의 **Mobile Dynamic Map** 설정에 앱 패키지 이름 `com.example.militarybenefits`를 등록합니다. 설정을 저장한 뒤 앱을 다시 실행하세요.
 
 `local.properties`는 각자의 PC에 보관하세요. 실제 병무청 서비스 키를 넣은 빌드는 로컬 테스트에 사용하세요.
+
+지도 우선 진입 + 홈/후기/공유 찜 확장 작업은 [공유 서버 설정 안내](../../services/api/supabase/README.md)와 [UI 구현 범위](../../docs/design/figma-social-mvp.md)를 참고하세요. 기존 기기 계정/찜은 별도 메뉴에 보존되며 서버 계정과 자동으로 합쳐지지 않습니다. 이메일 발송 설정과 정식 개인정보/계정 삭제 절차를 확인하기 전에는 외부 공개 가입용으로 배포하지 마세요.
 
 ## 빌드 및 테스트
 

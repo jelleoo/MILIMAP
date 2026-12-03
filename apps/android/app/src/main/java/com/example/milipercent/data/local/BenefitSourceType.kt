@@ -6,6 +6,7 @@ enum class BenefitSourceType {
     MANUAL_LOCAL,
     LOCAL_GOV,
     PUBLIC_EVIDENCE,
+    CLOUD_MANAGED,
     ;
 
     companion object {

@@ -11,10 +11,10 @@ import androidx.activity.viewModels
 import androidx.compose.foundation.layout.fillMaxSize
 import androidx.compose.material3.Surface
 import androidx.compose.runtime.getValue
+import androidx.compose.runtime.LaunchedEffect
 import androidx.compose.ui.Modifier
 import androidx.core.content.ContextCompat
 import androidx.lifecycle.compose.collectAsStateWithLifecycle
-import androidx.navigation.compose.rememberNavController
 import com.example.milipercent.data.BenefitRepository
 import com.example.milipercent.data.account.PasswordHasher
 import com.example.milipercent.data.account.RoomAccountRepository
@@ -27,7 +27,14 @@ import com.example.milipercent.data.seed.BundledSeedSynchronizer
 import com.example.milipercent.data.session.SessionStore
 import com.example.milipercent.data.sync.BenefitSyncPreferences
 import com.example.milipercent.location.AndroidLocationDataSource
-import com.example.milipercent.navigation.MiliSpotNavHost
+import com.example.milipercent.data.social.CloudSessionStore
+import com.example.milipercent.data.social.SocialLocalDataSource
+import com.example.milipercent.data.social.SocialRepository
+import com.example.milipercent.data.social.SupabaseClient
+import com.example.milipercent.data.social.SupabaseConfig
+import com.example.milipercent.data.social.SupabaseHttpTransport
+import com.example.milipercent.ui.social.ExpandedMiliSpotRoot
+import com.example.milipercent.ui.social.SocialViewModel
 import com.example.milipercent.network.BenefitApiClient
 import com.example.milipercent.network.BenefitXmlParser
 import com.example.milipercent.ui.MiliSpotViewModel
@@ -44,6 +51,11 @@ class MainActivity : ComponentActivity() {
     }
     private val locationDataSource by lazy { AndroidLocationDataSource(applicationContext) }
     private var locationTrackingRequested = false
+    private val socialRepository by lazy {
+        val config = SupabaseConfig(BuildConfig.SUPABASE_URL, BuildConfig.SUPABASE_PUBLISHABLE_KEY)
+        SocialRepository(SupabaseClient(config, SupabaseHttpTransport(config)), SocialLocalDataSource(database), CloudSessionStore(applicationContext))
+    }
+    private val socialViewModel: SocialViewModel by viewModels { SocialViewModel.Factory(socialRepository) }
 
     private val viewModel: MiliSpotViewModel by viewModels {
         MiliSpotViewModel.Factory(
@@ -69,6 +81,7 @@ class MainActivity : ComponentActivity() {
             savedInstanceState?.getBoolean(KEY_LOCATION_TRACKING_REQUESTED, false) ?: false
         setContent {
             val state by viewModel.uiState.collectAsStateWithLifecycle()
+            val shared by socialViewModel.state.collectAsStateWithLifecycle()
             val locationPermissionLauncher = rememberLauncherForActivityResult(
                 ActivityResultContracts.RequestMultiplePermissions(),
             ) { permissions ->
@@ -79,20 +92,25 @@ class MainActivity : ComponentActivity() {
                     viewModel.locationPermissionDenied()
                 }
             }
+            LaunchedEffect(Unit) {
+                val preferences = getSharedPreferences("location_onboarding", MODE_PRIVATE)
+                if (hasLocationPermission()) {
+                    locationTrackingRequested = true
+                    viewModel.requestCurrentLocationFocus()
+                    viewModel.startLocationTracking(locationDataSource)
+                } else if (!preferences.getBoolean("asked", false)) {
+                    preferences.edit().putBoolean("asked", true).apply()
+                    viewModel.requestCurrentLocationFocus()
+                    locationPermissionLauncher.launch(LOCATION_PERMISSIONS)
+                }
+            }
             MilitaryBenefitTheme {
                 Surface(modifier = Modifier.fillMaxSize()) {
-                    MiliSpotNavHost(
-                        state = state,
-                        navController = rememberNavController(),
-                        onNavigate = viewModel::navigate,
-                        onSearchTextChanged = viewModel::updateSearchText,
-                        onSearch = viewModel::submitSearch,
-                        onPresetSelected = viewModel::selectPreset,
-                        onCategorySelected = viewModel::selectCategory,
-                        onDistrictSelected = viewModel::selectDistrict,
-                        onBenefitSelected = viewModel::selectBenefit,
-                        onFavorite = viewModel::toggleFavorite,
-                        onRefresh = viewModel::refresh,
+                    ExpandedMiliSpotRoot(
+                        core = state,
+                        shared = shared,
+                        vm = viewModel,
+                        social = socialViewModel,
                         onCurrentLocation = {
                             viewModel.requestCurrentLocationFocus()
                             if (hasLocationPermission()) {
@@ -102,19 +120,6 @@ class MainActivity : ComponentActivity() {
                                 locationPermissionLauncher.launch(LOCATION_PERMISSIONS)
                             }
                         },
-                        onMessageShown = viewModel::clearMessage,
-                        onRegister = viewModel::register,
-                        onLogin = viewModel::login,
-                        onLogout = viewModel::logout,
-                        onAdminSave = viewModel::saveAdmin,
-                        onAdminEnd = viewModel::endAdminBenefit,
-                        onAdminDelete = viewModel::deleteManualBenefit,
-                        onClearSearch = viewModel::clearSearch,
-                        onMapCameraIdle = viewModel::onMapCameraIdle,
-                        onCameraRequestApplied = viewModel::markCameraRequestApplied,
-                        onSearchInMapBounds = viewModel::searchInCurrentMapBounds,
-                        onMapBenefitSelected = viewModel::selectMapBenefit,
-                        onCloseDetail = viewModel::closeDetail,
                     )
                 }
             }

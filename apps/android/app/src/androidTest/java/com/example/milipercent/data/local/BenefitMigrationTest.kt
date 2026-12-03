@@ -159,6 +159,23 @@ class BenefitMigrationTest {
         database.close()
     }
 
+    @Test
+    fun migrate4To5PreservesAccountsFavoritesAndSeedState() {
+        var db = helper.createDatabase("social-migration-test", 4)
+        db.execSQL("INSERT INTO users(id,email,displayName,passwordSalt,passwordHash,isAdmin) VALUES(7,'migration@example.invalid','기존 계정','salt','hash',1)")
+        db.execSQL("INSERT INTO benefits(id,sourceType,sourceRowNumber,name,address,latitude,longitude,category,benefitType,benefitDescription,phone,eligibleTarget,usageCondition,verificationMethod,sourceLabel,sourceUrl,lastVerifiedAt,status,district,syncedAt) VALUES('preserved','MANUAL_LOCAL',NULL,'기존 혜택','서울특별시',37.5,127.0,'음식','할인','기존 설명',NULL,NULL,NULL,NULL,'직접 확인',NULL,NULL,'ACTIVE','마포구',123)")
+        db.execSQL("INSERT INTO favorites(userId,benefitId,createdAt) VALUES(7,'preserved',456)")
+        db.execSQL("INSERT INTO seed_state(name,version,installedAt) VALUES('bundled',4,789)")
+        db.close()
+        db = helper.runMigrationsAndValidate("social-migration-test", 5, true, MIGRATION_4_5)
+        listOf("users", "benefits", "favorites", "seed_state").forEach { table -> db.query("SELECT COUNT(*) FROM $table").use { cursor -> cursor.moveToFirst(); assertEquals(1, cursor.getInt(0)) } }
+        db.query("SELECT passwordHash FROM users WHERE id=7").use { it.moveToFirst(); assertEquals("hash", it.getString(0)) }
+        db.execSQL("INSERT INTO social_cache(scope,name,payload,updatedAt) VALUES('user:a','favorites','[]',1)")
+        db.execSQL("INSERT INTO social_cache(scope,name,payload,updatedAt) VALUES('user:b','favorites','[]',2)")
+        db.query("SELECT COUNT(*) FROM social_cache").use { it.moveToFirst(); assertEquals(2, it.getInt(0)) }
+        db.close()
+    }
+
     private companion object {
         const val TEST_DATABASE = "benefit-migration-test"
         val NEW_COLUMNS = listOf(

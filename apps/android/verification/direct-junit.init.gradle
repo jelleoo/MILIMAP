@@ -1,0 +1,24 @@
+// Diagnostic fallback only: the regular testDebugUnitTest task remains unchanged.
+// Run the same compiled JUnit 4 classes without Gradle's failing test worker.
+allprojects {
+    afterEvaluate {
+        if (path == ':app') {
+            tasks.register('directMvpUnitTests', JavaExec) {
+                dependsOn('compileDebugUnitTestKotlin', 'processDebugUnitTestJavaRes')
+                def unit = tasks.named('testDebugUnitTest', Test)
+                classpath = unit.get().classpath.plus(unit.get().testClassesDirs)
+                mainClass = 'org.junit.runner.JUnitCore'
+                javaLauncher = unit.get().javaLauncher
+                workingDir = unit.get().workingDir
+                doFirst {
+                    args = unit.get().testClassesDirs.files.findAll { it.exists() }.collectMany { dir ->
+                        fileTree(dir).matching { include '**/*Test.class'; exclude '**/*$*' }.files.collect { file ->
+                            dir.toPath().relativize(file.toPath()).toString().replace(File.separatorChar, '.' as char).replaceAll(/\.class$/, '')
+                        }
+                    }.unique().sort()
+                    println('DIRECT_JUNIT_CLASSES=' + args.size())
+                }
+            }
+        }
+    }
+}

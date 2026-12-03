@@ -1,6 +1,9 @@
 package com.example.milipercent.ui
 
 import android.graphics.PointF
+import android.view.Gravity
+import android.view.ViewGroup
+import android.widget.FrameLayout
 import androidx.compose.foundation.Canvas
 import androidx.compose.foundation.background
 import androidx.compose.foundation.gestures.detectTapGestures
@@ -40,14 +43,19 @@ import com.example.milipercent.ui.map.MapViewLifecycleController
 import com.example.milipercent.ui.map.categoryAccentColorInt
 import com.example.milipercent.ui.map.computeMarkerDiff
 import com.example.milipercent.ui.map.createBenefitMarkerIcon
+import com.example.milipercent.ui.map.createFigmaMarkerIcon
+import com.example.milipercent.ui.map.MapViewportAction
+import com.example.milipercent.ui.map.MapViewportActionKind
 import com.example.milipercent.ui.map.selectMapMarkerCandidates as selectBoundedMarkerCandidates
 import com.naver.maps.geometry.LatLng
 import com.naver.maps.geometry.LatLngBounds
 import com.naver.maps.map.CameraAnimation
 import com.naver.maps.map.CameraUpdate
+import com.naver.maps.map.CameraPosition
 import com.naver.maps.map.MapView
 import com.naver.maps.map.overlay.Marker
 import com.naver.maps.map.overlay.OverlayImage
+import com.naver.maps.map.widget.CompassView
 import kotlin.math.hypot
 import kotlin.math.roundToInt
 
@@ -66,6 +74,9 @@ fun BenefitMap(
     onMapBlankClick: () -> Unit = {},
     onCameraRequestApplied: (Long) -> Unit = {},
     onCameraIdle: (GeoPoint, GeoBounds, Boolean, Double) -> Unit = { _, _, _, _ -> },
+    figmaMarkers: Boolean = false,
+    viewportAction: MapViewportAction? = null,
+    bottomOverlayHeightDp: Int = 0,
 ) {
     if (BuildConfig.NAVER_MAP_NCP_KEY_ID.isBlank()) {
         OfflineCoordinateMap(
@@ -90,6 +101,9 @@ fun BenefitMap(
             onMapBlankClick = onMapBlankClick,
             onCameraRequestApplied = onCameraRequestApplied,
             onCameraIdle = onCameraIdle,
+            figmaMarkers = figmaMarkers,
+            viewportAction = viewportAction,
+            bottomOverlayHeightDp = bottomOverlayHeightDp,
             modifier = modifier,
         )
     }
@@ -108,6 +122,9 @@ private fun NaverMapView(
     onMapBlankClick: () -> Unit,
     onCameraRequestApplied: (Long) -> Unit,
     onCameraIdle: (GeoPoint, GeoBounds, Boolean, Double) -> Unit,
+    figmaMarkers: Boolean,
+    viewportAction: MapViewportAction?,
+    bottomOverlayHeightDp: Int,
     modifier: Modifier,
 ) {
     val context = LocalContext.current
@@ -118,6 +135,7 @@ private fun NaverMapView(
     val latestOnCameraRequestApplied by rememberUpdatedState(onCameraRequestApplied)
     val latestOnCameraIdle by rememberUpdatedState(onCameraIdle)
     val mapView = remember { MapView(context).also { it.onCreate(null) } }
+    val compass = remember(mapView) { CompassView(context).apply { tag = "milispot_compass"; contentDescription = "지도를 북쪽으로" } }
     val lifecycleController = remember(mapView) {
         MapViewLifecycleController(
             onStart = mapView::onStart,
@@ -127,7 +145,10 @@ private fun NaverMapView(
             onDestroy = mapView::onDestroy,
         )
     }
-    val iconCache = remember(context) { mutableMapOf<Pair<String, Boolean>, OverlayImage>() }
+    // Name-bearing pill bitmaps are bounded, rather than retaining one per merchant forever.
+    val iconCache = remember(context) { object : LinkedHashMap<String, OverlayImage>(160, .75f, true) {
+        override fun removeEldestEntry(eldest: MutableMap.MutableEntry<String, OverlayImage>?): Boolean = size > 160
+    } }
     val markerPool = remember { LinkedHashMap<String, Marker>() }
     val renderedItems = remember { LinkedHashMap<String, BenefitMapItem>() }
     val selectionState = remember {
@@ -137,6 +158,7 @@ private fun NaverMapView(
     }
     var initializedCamera by remember { mutableStateOf(false) }
     var handledCameraRequestId by remember { mutableLongStateOf(-1L) }
+    var handledViewportActionId by remember { mutableLongStateOf(-1L) }
     var listenersAttached by remember { mutableStateOf(false) }
     val gestureState = remember {
         object {
@@ -150,6 +172,7 @@ private fun NaverMapView(
         }
         lifecycle.addObserver(observer)
         onDispose {
+            compass.map = null
             lifecycle.removeObserver(observer)
             markerPool.values.forEach { it.map = null }
             markerPool.clear()
@@ -160,13 +183,28 @@ private fun NaverMapView(
 
     AndroidView(
         modifier = modifier,
-        factory = { mapView },
+        factory = {
+            if (figmaMarkers && compass.parent == null) {
+                mapView.addView(compass, FrameLayout.LayoutParams(ViewGroup.LayoutParams.WRAP_CONTENT, ViewGroup.LayoutParams.WRAP_CONTENT, Gravity.TOP or Gravity.END).apply {
+                    topMargin = (116 * density).roundToInt()
+                    marginEnd = (16 * density).roundToInt()
+                })
+            }
+            mapView
+        },
         update = { view ->
             if (lifecycleController.isDestroyed) return@AndroidView
             view.getMapAsync { map ->
                 if (lifecycleController.isDestroyed) return@getMapAsync
                 map.uiSettings.isZoomControlEnabled = false
                 map.uiSettings.isLocationButtonEnabled = false
+                if (figmaMarkers) {
+                    // Use the SDK widget outside the search overlay, retaining its automatic hiding.
+                    map.uiSettings.isCompassEnabled = false
+                    if (compass.map !== map) compass.map = map
+                    map.uiSettings.logoGravity = Gravity.BOTTOM or Gravity.LEFT
+                    map.uiSettings.setLogoMargin((12 * density).roundToInt(), 0, 0, ((bottomOverlayHeightDp + 12) * density).roundToInt())
+                }
                 if (!listenersAttached) {
                     listenersAttached = true
                     map.addOnCameraChangeListener { reason, _ ->
@@ -221,7 +259,7 @@ private fun NaverMapView(
                                     (48f * density).roundToInt(),
                                     (136f * density).roundToInt(),
                                     (48f * density).roundToInt(),
-                                    (200f * density).roundToInt(),
+                                    (maxOf(200f, bottomOverlayHeightDp + 20f) * density).roundToInt(),
                                 )
                             }
                         }
@@ -237,6 +275,18 @@ private fun NaverMapView(
                     initializedCamera = true
                     handledCameraRequestId = cameraRequestId
                     latestOnCameraRequestApplied(cameraRequestId)
+                }
+                if (viewportAction != null && viewportAction.id != handledViewportActionId) {
+                    handledViewportActionId = viewportAction.id
+                    val update = when (viewportAction.kind) {
+                        MapViewportActionKind.ZOOM_IN -> CameraUpdate.zoomIn()
+                        MapViewportActionKind.ZOOM_OUT -> CameraUpdate.zoomOut()
+                        MapViewportActionKind.NORTH -> map.cameraPosition.let { position ->
+                            CameraUpdate.toCameraPosition(CameraPosition(position.target, position.zoom, 0.0, 0.0))
+                        }
+                    }
+                    gestureState.sawUserGesture = true
+                    map.moveCamera(update.reason(CameraUpdate.REASON_CONTROL).animate(CameraAnimation.Easing, 250))
                 }
                 map.locationOverlay.apply {
                     isVisible = currentLocation != null
@@ -263,6 +313,7 @@ private fun NaverMapView(
                             isSelected = item.id == selectedBenefitId,
                             iconCache = iconCache,
                             context = context,
+                            figmaMarkers = figmaMarkers,
                         )
                         renderedItems[item.id] = item
                     }
@@ -275,6 +326,7 @@ private fun NaverMapView(
                             isSelected = item.id == selectedBenefitId,
                             iconCache = iconCache,
                             context = context,
+                            figmaMarkers = figmaMarkers,
                         )
                         setOnClickListener { latestOnSelect(item.id); true }
                         this.map = map
@@ -292,19 +344,23 @@ private fun applyMarkerAppearance(
     marker: Marker,
     benefit: BenefitMapItem,
     isSelected: Boolean,
-    iconCache: MutableMap<Pair<String, Boolean>, OverlayImage>,
+    iconCache: MutableMap<String, OverlayImage>,
     context: android.content.Context,
+    figmaMarkers: Boolean,
 ) {
     marker.position = LatLng(benefit.latitude, benefit.longitude)
-    marker.icon = iconCache.getOrPut(benefit.category to isSelected) {
-        createBenefitMarkerIcon(context, benefit.category, isSelected)
+    val key = if (figmaMarkers) "pill:${benefit.name}\u0000${benefit.category}\u0000${benefit.benefitLabel}:$isSelected" else "legacy:${benefit.category}:$isSelected"
+    marker.icon = iconCache.getOrPut(key) {
+        if (figmaMarkers) createFigmaMarkerIcon(context, benefit, isSelected)
+        else createBenefitMarkerIcon(context, benefit.category, isSelected)
     }
-    marker.anchor = PointF(0.5f, 1f)
-    marker.captionText = benefit.name
+    marker.anchor = PointF(0.5f, if (!figmaMarkers) 1f else if (isSelected) 58f / 68f else 41f / 54f)
+    marker.captionText = if (figmaMarkers) "" else benefit.name
     marker.captionMinZoom = if (isSelected) 0.0 else 14.0
     marker.captionTextSize = if (isSelected) 12f else 11f
     marker.isHideCollidedSymbols = true
     marker.isHideCollidedCaptions = !isSelected
+    marker.isHideCollidedMarkers = figmaMarkers && !isSelected
     marker.zIndex = if (isSelected) 100 else 0
 }
 

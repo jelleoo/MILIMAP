@@ -46,7 +46,7 @@ class BundledSeedSynchronizerTest {
     }
 
     @Test
-    fun verifiedBundledAssetsInstallOnceAs1264Rows() = runBlocking {
+    fun verifiedBundledAssetsInstallOnceAs1330Rows() = runBlocking {
         val synchronizer = BundledSeedSynchronizer(
             database = database,
             manifestSource = AssetJsonSource(context, "benefits.seed.manifest.json"),
@@ -58,19 +58,19 @@ class BundledSeedSynchronizerTest {
         val first = synchronizer.synchronizeIfNeeded()
 
         assertTrue(first.installed)
-        assertEquals(1264, first.storedCount)
-        assertEquals(1264, database.benefitDao().countAll())
+        assertEquals(1330, first.storedCount)
+        assertEquals(1330, database.benefitDao().countAll())
         assertEquals(BUNDLED_SEED_VERSION, database.seedStateDao().version(BUNDLED_SEED_NAME))
         assertEquals(0, normalizedDuplicateCount(database.benefitDao().getAllOnce()))
-        assertEquals(1247, database.benefitDao().getAllOnce().count {
+        assertEquals(1314, database.benefitDao().getAllOnce().count {
             it.latitude != null && it.longitude != null
         })
 
         val second = synchronizer.synchronizeIfNeeded()
 
         assertFalse(second.installed)
-        assertEquals(1264, second.storedCount)
-        assertEquals(1264, database.benefitDao().countAll())
+        assertEquals(1330, second.storedCount)
+        assertEquals(1330, database.benefitDao().countAll())
     }
 
     @Test
@@ -101,7 +101,7 @@ class BundledSeedSynchronizerTest {
         val result = synchronizer.synchronizeIfNeeded()
 
         assertTrue(result.installed)
-        assertEquals(1266, result.storedCount)
+        assertEquals(1332, result.storedCount)
         assertTrue(database.favoriteDao().contains(userId, retainedBundled.id))
         assertFalse(database.favoriteDao().contains(userId, retiredBundled.id))
         assertNull(database.benefitDao().getByIdOnce(retiredBundled.id))

@@ -7,7 +7,7 @@ param(
     [int]$TimeoutSeconds = 30,
     [string]$StepSummaryPath = '',
     [string]$YangjuAttachmentUrl = '',
-    [string]$YangjuControlJsonPath = 'tools/data/testdata/benefit-evidence-xlsx/yangju-live-control.json',
+    [string]$YangjuControlJsonPath = 'data/canonical/yangju-weekly-baseline.json',
     [switch]$FailOnFetchError
 )
 

@@ -1,144 +1,69 @@
 {
   "ContractType": "OpsDashboardSnapshot",
   "ContractVersion": 1,
-  "GeneratedAtUtc": "2026-11-30T06:05:51Z",
+  "GeneratedAtUtc": "2026-12-10T09:11:47Z",
   "ProductionAction": "NONE",
   "SeedBaseline": {
     "manifestVersion": 1,
     "seedName": "benefits",
-    "seedVersion": 16,
+    "seedVersion": 17,
     "hashAlgorithm": "SHA-256-LF-UTF8",
-    "generatedAt": "2026-11-30T05:53:06Z",
-    "canonicalCsvSha256": "21d397f55df8570f4ff4d582ecb267dd530dbe71ea2e726cc1255fab8c15ed80",
-    "totalCount": 1264,
-    "exactPinCount": 1247,
-    "unconfirmedCoordinateCount": 17,
-    "seedSha256": "429b4fdd4c30be777bf0a1271e6cfa6ee8bf06618703eff73009d97f5a33a19a",
+    "generatedAt": "2026-12-10T09:11:23Z",
+    "canonicalCsvSha256": "92c8c9a54b320054a88d012c47fce1401ad97cef305d94555886ac4bebe08f4b",
+    "totalCount": 1330,
+    "exactPinCount": 1314,
+    "unconfirmedCoordinateCount": 16,
+    "seedSha256": "ad2b5d5a0eae83538543ec15a986d54b30978a329c00da33955be4e9d9339cb8",
     "manualSeedCount": 0,
     "manualSeedSha256": "e813d564bccbeefe1db875d1c9abb55d63c52b639acc61134a5f1d19cc489b67"
   },
   "WeeklyDrift": {
     "contractType": "WeeklyBenefitDriftSummary",
     "contractVersion": 1,
-    "generatedAtUtc": "2026-11-30T06:05:49Z",
-    "canonicalRowCount": 1375,
+    "generatedAtUtc": "2026-12-10T09:11:45Z",
+    "canonicalRowCount": 1416,
     "automaticCanonicalMutation": false,
     "productionAction": "NONE",
+    "autoResolvedCount": 25,
     "sources": [
       {
         "id": "ddc",
         "name": "동두천시 (ddc.go.kr)",
         "status": "OK",
         "officialCount": 88,
-        "canonicalCount": 83,
-        "detail": "공식목록 미발견=2, 상세정보 재확인 필요=17, 주소 재확인 필요=10, 현재 공식 목록 일치 후보=54",
+        "canonicalCount": 86,
+        "detail": "공식목록 미발견=2, 상세정보 재확인 필요=15, 주소 재확인 필요=10, 현재 공식 목록 일치 후보=59",
         "error": ""
       },
       {
         "id": "paju",
         "name": "파주시 (paju.go.kr)",
         "status": "OK",
-        "officialCount": 196,
-        "canonicalCount": 196,
-        "detail": "공식 참여업소 일치 후보=184, 상세정보 재확인 필요=12",
+        "officialCount": 197,
+        "canonicalCount": 197,
+        "detail": "공식 참여업소 일치 후보=185, 상세정보 재확인 필요=12",
         "error": ""
       },
       {
         "id": "mma",
         "name": "병무청 나라사랑가게 수도권 (open.mma.go.kr)",
         "status": "OK",
-        "officialCount": 1076,
-        "canonicalCount": 996,
-        "detail": "일치=993, 내용변경=4, 신규후보=83, 정본미관측=3",
+        "officialCount": 1077,
+        "canonicalCount": 1029,
+        "detail": "일치=1028, 내용변경=0, 신규후보=45, 정본미관측=3",
         "error": ""
       },
       {
         "id": "yangju",
         "name": "양주시 (yangju.go.kr)",
-        "status": "DRIFT_DETECTED",
+        "status": "OK",
         "officialCount": null,
-        "canonicalCount": 56,
-        "detail": "공식 첨부 XLSX 해시 변경 감지(bytes=19019, compare-yangju-benefits.ps1 실행 필요)",
+        "canonicalCount": 58,
+        "detail": "공식 첨부 XLSX 해시 일치(변경 없음, bytes=19383)",
         "error": ""
       }
     ],
     "reviewItems": [
-      {
-        "id": "drift-mma-changed-1-biz-8bb09447ad637c02d1347f5eac60a0e9",
-        "sourceId": "mma",
-        "sourceName": "병무청 나라사랑가게",
-        "category": "CONTENT_CHANGED",
-        "categoryLabel": "내용 변경",
-        "severity": "amber",
-        "businessId": "biz-8bb09447ad637c02d1347f5eac60a0e9",
-        "canonicalRowNumber": null,
-        "businessName": "(주)모두투어네트워크",
-        "district": "",
-        "roadAddress": "서울특별시중구을지로16(을지로1가, 백남빌딩 5층 (모두투어))",
-        "reasonSummary": "변경 감지 필드: DISCOUNT",
-        "canonicalDetail": "할인: (범위) 대상자의 모두투어 해외 및 국내패키지 상품 5% 할인서비스(일부 상품 제외) (대상) 혜택 제공을 위한 이용대상(각 호의 본인 및 가족, 동반지인)은 다음과 같으며, 혜택 제공 시 사전에 자격을 확인하도록 한다. 가. 당해연도 동원훈련을 이수한 예비군 및 모범예비군 : 동원훈련 이수증, 모범예비군증 등 나. 현역병, 사회복무요원 등 복무 중인 사람 : 복무확인서 등 다. 병역명문가 : 병역명문가증 3. (이용방법) ☞ 여행예약처 - 모두투어 법인영업부, 전화번호 1644-2135, 전용 예약 홈페이지(누리집) https://mma.modetour.co.kr ☞ 예약 운영시간 : 월~금 09:00~18:00(주말 및 공휴일 휴무) / 대상: 동원훈련 이수예비군(당해연도), 모범예비군, 현역병(상근예비역), 사회복무요원 복무자, 병역명문가 등 / 전화: 1644-2135",
-        "officialDetail": "할인: (범위) 대상자의 모두투어 해외 및 국내패키지 상품 5% 할인서비스(일부 상품 제외) (대상) 혜택 제공을 위한 이용대상(각 호의 본인 및 가족, 동반지인)은 다음과 같으며, 혜택 제공 시 사전에 자격을 확인하도록 한다. 가. 당해연도 동원훈련을 이수한 예비군 및 모범예비군 : 동원훈련 이수증, 모범예비군증 등 나. 현역병, 사회복무요원 등 복무 중인 사람 : 복무확인서 등 다. 병역명문가 : 병역명문가증 3. (이용방법) ☞ 여행예약처 - 모두투어 법인영업부, 전화번호 1644-2135, 전용 예약 홈페이지(누리집) https://mma.modetour.co.kr</a> ☞ 예약 운영시간 : 월~금 09:00~18:00(주말 및 공휴일 휴무) / 대상: 동원훈련 이수예비군(당해연도), 모범예비군, 현역병(상근예비역), 사회복무요원 복무자, 병역명문가 등 / 전화: 1644-2135",
-        "sourceUrls": [
-          "https://www.mma.go.kr/about/udgg/list.do?mc=mma0003357"
-        ]
-      },
-      {
-        "id": "drift-mma-changed-2-biz-3c4710397b504fc3926f4dc7ebd33914",
-        "sourceId": "mma",
-        "sourceName": "병무청 나라사랑가게",
-        "category": "CONTENT_CHANGED",
-        "categoryLabel": "내용 변경",
-        "severity": "amber",
-        "businessId": "biz-3c4710397b504fc3926f4dc7ebd33914",
-        "canonicalRowNumber": null,
-        "businessName": "그로잉(꽃집)",
-        "district": "",
-        "roadAddress": "경기도안양시 동안구벌말로126118호1층 (관양동, 평촌오비즈타워)",
-        "reasonSummary": "변경 감지 필드: DISCOUNT",
-        "canonicalDetail": "할인: 서비스 이용료의 10% 할인 / 대상: 동원훈련이수자,모범예비군,복무중인현역병,사회복무요원,전문산업기능요원,병역명문가 / 전화: 0507-1480-2032",
-        "officialDetail": "할인: - 서비스 이용료의 10% 할인 / 대상: 동원훈련이수자,모범예비군,복무중인현역병,사회복무요원,전문산업기능요원,병역명문가 / 전화: 0507-1480-2032",
-        "sourceUrls": [
-          "https://www.mma.go.kr/about/udgg/list.do?mc=mma0003357"
-        ]
-      },
-      {
-        "id": "drift-mma-changed-3-biz-b9f02c2d049c47f29b1936ce3684a214",
-        "sourceId": "mma",
-        "sourceName": "병무청 나라사랑가게",
-        "category": "CONTENT_CHANGED",
-        "categoryLabel": "내용 변경",
-        "severity": "amber",
-        "businessId": "biz-b9f02c2d049c47f29b1936ce3684a214",
-        "canonicalRowNumber": null,
-        "businessName": "사람사랑치과",
-        "district": "",
-        "roadAddress": "경기도수원시 장안구경수대로950434호4층 (조원동)",
-        "reasonSummary": "변경 감지 필드: DISCOUNT",
-        "canonicalDetail": "할인: 서비스이용료의 10% 할인 / 대상: 동원훈련이수자,모범예비군,복무중인현역병,사회복무요원,전문산업기능요원,병역명문가 / 전화: 031-257-2803",
-        "officialDetail": "할인: - 서비스이용료의 10% 할인 / 대상: 동원훈련이수자,모범예비군,복무중인현역병,사회복무요원,전문산업기능요원,병역명문가 / 전화: 031-257-2803",
-        "sourceUrls": [
-          "https://www.mma.go.kr/about/udgg/list.do?mc=mma0003357"
-        ]
-      },
-      {
-        "id": "drift-mma-changed-4-biz-4c6d7b42dc3a45d98efbdce5c47bad08",
-        "sourceId": "mma",
-        "sourceName": "병무청 나라사랑가게",
-        "category": "CONTENT_CHANGED",
-        "categoryLabel": "내용 변경",
-        "severity": "amber",
-        "businessId": "biz-4c6d7b42dc3a45d98efbdce5c47bad08",
-        "canonicalRowNumber": null,
-        "businessName": "연세송병재치과교정과의원",
-        "district": "",
-        "roadAddress": "서울특별시강동구양재대로13602076호(둔촌동, 포레온스테이션)",
-        "reasonSummary": "변경 감지 필드: DISCOUNT",
-        "canonicalDetail": "할인: 비급여 항목 20% 할인 - 당일 시각시 20만원 추가 할인 / 대상: 당해연도 동원훈련 이수자, 모범 예비군, 복무중인 사람(사회복무요원), 병역명문가 / 전화: 02-470-9204",
-        "officialDetail": "할인: - 비급여 항목 20% 할인 - 당일 시각시 20만원 추가 할인 / 대상: 당해연도 동원훈련 이수자, 모범 예비군, 복무중인 사람(사회복무요원), 병역명문가 / 전화: 02-470-9204",
-        "sourceUrls": [
-          "https://www.mma.go.kr/about/udgg/list.do?mc=mma0003357"
-        ]
-      },
       {
         "id": "drift-mma-missing-1-biz-8c7a9950214d468a8c6e0bcc42a1c5fd",
         "sourceId": "mma",
@@ -197,25 +122,6 @@
         ]
       },
       {
-        "id": "drift-ddc-121-까미헤어",
-        "sourceId": "ddc",
-        "sourceName": "동두천시",
-        "category": "DETAIL_RECHECK",
-        "categoryLabel": "상세정보 재확인 필요",
-        "severity": "amber",
-        "businessId": null,
-        "canonicalRowNumber": 121,
-        "businessName": "까미헤어",
-        "district": "동두천시",
-        "roadAddress": "경기도 동두천시 평화로2261번길 52(지행동)",
-        "reasonSummary": "동두천 공식 비교 판정: 상세정보 재확인 필요",
-        "canonicalDetail": "할인: 커트 5,000원 / 전화: 031-859-4600",
-        "officialDetail": "공식명: 까미헤어 / 할인: 커트 5,000원 할인 (커트 현금가 10,000원) / 전화: 031-859-4600 / 주소: 평화로 2261번길 52",
-        "sourceUrls": [
-          "https://www.ddc.go.kr/ddc/contents.do?key=1570"
-        ]
-      },
-      {
         "id": "drift-ddc-128-샤론의꽃 미용아카데미",
         "sourceId": "ddc",
         "sourceName": "동두천시",
@@ -228,46 +134,8 @@
         "district": "동두천시",
         "roadAddress": "경기도 동두천시 중앙로7번길 15(송내동)",
         "reasonSummary": "동두천 공식 비교 판정: 주소 재확인 필요",
-        "canonicalDetail": "할인: 커트 20% / 전화: 031-821-4438",
+        "canonicalDetail": "할인: 커트 20% 할인 / 전화: 031-821-4438",
         "officialDetail": "공식명:  / 할인:  / 전화:  / 주소: ",
-        "sourceUrls": [
-          "https://www.ddc.go.kr/ddc/contents.do?key=1570"
-        ]
-      },
-      {
-        "id": "drift-ddc-129-세아떼바버샵",
-        "sourceId": "ddc",
-        "sourceName": "동두천시",
-        "category": "DETAIL_RECHECK",
-        "categoryLabel": "상세정보 재확인 필요",
-        "severity": "amber",
-        "businessId": null,
-        "canonicalRowNumber": 129,
-        "businessName": "세아떼바버샵",
-        "district": "동두천시",
-        "roadAddress": "경기도 동두천시 이담로89, 상가동 106호(지행동)",
-        "reasonSummary": "동두천 공식 비교 판정: 상세정보 재확인 필요",
-        "canonicalDetail": "할인: 카드 5%, 현금 10% / 전화: ",
-        "officialDetail": "공식명: 세아떼바버샵 / 할인: 커트 카드 5% 할인 현금 10% 할인 / 전화: - / 주소: 이담로 89, 상가동 106호 (지행동, 지행역 동원 베네스트)",
-        "sourceUrls": [
-          "https://www.ddc.go.kr/ddc/contents.do?key=1570"
-        ]
-      },
-      {
-        "id": "drift-ddc-137-잔디이발관",
-        "sourceId": "ddc",
-        "sourceName": "동두천시",
-        "category": "DETAIL_RECHECK",
-        "categoryLabel": "상세정보 재확인 필요",
-        "severity": "amber",
-        "businessId": null,
-        "canonicalRowNumber": 137,
-        "businessName": "잔디이발관",
-        "district": "동두천시",
-        "roadAddress": "경기도 동두천시 중앙로369(보산동)",
-        "reasonSummary": "동두천 공식 비교 판정: 상세정보 재확인 필요",
-        "canonicalDetail": "할인: 커트 3,000원 / 전화: ",
-        "officialDetail": "공식명: 잔디이발관 / 할인: 커트 3,000원 할인 / 전화: - / 주소: 중앙로 369(보산동)",
         "sourceUrls": [
           "https://www.ddc.go.kr/ddc/contents.do?key=1570"
         ]
@@ -285,46 +153,8 @@
         "district": "동두천시",
         "roadAddress": "경기도 동두천시 동광로83-1(생연동)",
         "reasonSummary": "동두천 공식 비교 판정: 공식목록 미발견",
-        "canonicalDetail": "할인: 커트 1,000원 / 전화: ",
+        "canonicalDetail": "할인: 커트 1,000원 할인 / 전화: ",
         "officialDetail": "공식 표에서 업소 미발견 (직접 확인 필요)",
-        "sourceUrls": [
-          "https://www.ddc.go.kr/ddc/contents.do?key=1570"
-        ]
-      },
-      {
-        "id": "drift-ddc-140-제이제이 남성컷트전문",
-        "sourceId": "ddc",
-        "sourceName": "동두천시",
-        "category": "DETAIL_RECHECK",
-        "categoryLabel": "상세정보 재확인 필요",
-        "severity": "amber",
-        "businessId": null,
-        "canonicalRowNumber": 140,
-        "businessName": "제이제이 남성컷트전문",
-        "district": "동두천시",
-        "roadAddress": "경기도 동두천시 평화로2530번길 30(보산동)",
-        "reasonSummary": "동두천 공식 비교 판정: 상세정보 재확인 필요",
-        "canonicalDetail": "할인: 커트 2,000원 / 전화: ",
-        "officialDetail": "공식명: 제이제이 남성컷트전문 / 할인: 커트 2,000원 할인 / 전화: - / 주소: 평화로 2530번길 30",
-        "sourceUrls": [
-          "https://www.ddc.go.kr/ddc/contents.do?key=1570"
-        ]
-      },
-      {
-        "id": "drift-ddc-141-젠틀맨",
-        "sourceId": "ddc",
-        "sourceName": "동두천시",
-        "category": "DETAIL_RECHECK",
-        "categoryLabel": "상세정보 재확인 필요",
-        "severity": "amber",
-        "businessId": null,
-        "canonicalRowNumber": 141,
-        "businessName": "젠틀맨",
-        "district": "동두천시",
-        "roadAddress": "경기도 동두천시 중앙로362번길 8(생연동)",
-        "reasonSummary": "동두천 공식 비교 판정: 상세정보 재확인 필요",
-        "canonicalDetail": "할인: 커트 2,000원 / 전화: ",
-        "officialDetail": "공식명: 젠틀맨 / 할인: 커트 2,000원 할인 / 전화: - / 주소: 중앙로 362번길 8(생연동)",
         "sourceUrls": [
           "https://www.ddc.go.kr/ddc/contents.do?key=1570"
         ]
@@ -344,25 +174,6 @@
         "reasonSummary": "동두천 공식 비교 판정: 상세정보 재확인 필요",
         "canonicalDetail": "할인: 커트 5,000원 / 전화: 0507-1346-7739",
         "officialDetail": "공식명: 최재실 원헤어 / 할인: 커트 3,000원 할인 / 전화: 0507-1346-7739 / 주소: 평화로 2397번길 17, 2층(생연동)",
-        "sourceUrls": [
-          "https://www.ddc.go.kr/ddc/contents.do?key=1570"
-        ]
-      },
-      {
-        "id": "drift-ddc-144-추은옥머리쟁이",
-        "sourceId": "ddc",
-        "sourceName": "동두천시",
-        "category": "DETAIL_RECHECK",
-        "categoryLabel": "상세정보 재확인 필요",
-        "severity": "amber",
-        "businessId": null,
-        "canonicalRowNumber": 144,
-        "businessName": "추은옥머리쟁이",
-        "district": "동두천시",
-        "roadAddress": "경기도 동두천시 행선로102(생연동)",
-        "reasonSummary": "동두천 공식 비교 판정: 상세정보 재확인 필요",
-        "canonicalDetail": "할인: 20% / 전화: 031-862-5955",
-        "officialDetail": "공식명: 추은옥머리쟁이 / 할인: 커트 20% 할인 / 전화: 031-862-5955 / 주소: 행선로 102(생연동, 에이스상가동 204호)",
         "sourceUrls": [
           "https://www.ddc.go.kr/ddc/contents.do?key=1570"
         ]
@@ -399,46 +210,8 @@
         "district": "동두천시",
         "roadAddress": "경기도 동두천시 삼육사로1002번길 97(지행동)",
         "reasonSummary": "동두천 공식 비교 판정: 주소 재확인 필요",
-        "canonicalDetail": "할인: 커트 1,000원 / 전화: 031-867-6674",
+        "canonicalDetail": "할인: 커트 1,000원 할인 / 전화: 031-867-6674",
         "officialDetail": "공식명:  / 할인:  / 전화:  / 주소: ",
-        "sourceUrls": [
-          "https://www.ddc.go.kr/ddc/contents.do?key=1570"
-        ]
-      },
-      {
-        "id": "drift-ddc-147-헤어고",
-        "sourceId": "ddc",
-        "sourceName": "동두천시",
-        "category": "DETAIL_RECHECK",
-        "categoryLabel": "상세정보 재확인 필요",
-        "severity": "amber",
-        "businessId": null,
-        "canonicalRowNumber": 147,
-        "businessName": "헤어고",
-        "district": "동두천시",
-        "roadAddress": "경기도 동두천시 중앙로230-1, 1층(생연동)",
-        "reasonSummary": "동두천 공식 비교 판정: 상세정보 재확인 필요",
-        "canonicalDetail": "할인: 커트 20% / 전화: ",
-        "officialDetail": "공식명: 헤어고 / 할인: 커트 20% 할인 / 전화: - / 주소: 중앙로230-1, 1층(생연동)",
-        "sourceUrls": [
-          "https://www.ddc.go.kr/ddc/contents.do?key=1570"
-        ]
-      },
-      {
-        "id": "drift-ddc-149-헤어뱅크",
-        "sourceId": "ddc",
-        "sourceName": "동두천시",
-        "category": "DETAIL_RECHECK",
-        "categoryLabel": "상세정보 재확인 필요",
-        "severity": "amber",
-        "businessId": null,
-        "canonicalRowNumber": 149,
-        "businessName": "헤어뱅크",
-        "district": "동두천시",
-        "roadAddress": "경기도 동두천시 중앙로297, 1층 104호(생연동)",
-        "reasonSummary": "동두천 공식 비교 판정: 상세정보 재확인 필요",
-        "canonicalDetail": "할인: 커트 2,000원 / 전화: ",
-        "officialDetail": "공식명: 헤어뱅크 / 할인: 커트 2,000원 할인 / 전화: - / 주소: 중앙로 297 1층 104호",
         "sourceUrls": [
           "https://www.ddc.go.kr/ddc/contents.do?key=1570"
         ]
@@ -456,27 +229,8 @@
         "district": "동두천시",
         "roadAddress": "경기도 동두천시 행선로110번길 9, 상가동 102호(생연동)",
         "reasonSummary": "동두천 공식 비교 판정: 주소 재확인 필요",
-        "canonicalDetail": "할인: 커트 10% / 전화: 031-868-1535",
+        "canonicalDetail": "할인: 커트 10% 할인 / 전화: 031-868-1535",
         "officialDetail": "공식명:  / 할인:  / 전화:  / 주소: ",
-        "sourceUrls": [
-          "https://www.ddc.go.kr/ddc/contents.do?key=1570"
-        ]
-      },
-      {
-        "id": "drift-ddc-153-강스시",
-        "sourceId": "ddc",
-        "sourceName": "동두천시",
-        "category": "DETAIL_RECHECK",
-        "categoryLabel": "상세정보 재확인 필요",
-        "severity": "amber",
-        "businessId": null,
-        "canonicalRowNumber": 153,
-        "businessName": "강스시",
-        "district": "동두천시",
-        "roadAddress": "경기도 동두천시 어수로83번길 38, 1층(생연동)",
-        "reasonSummary": "동두천 공식 비교 판정: 상세정보 재확인 필요",
-        "canonicalDetail": "할인: 메뉴당 1,000원 / 전화: 031-865-8266",
-        "officialDetail": "공식명: 강스시 / 할인: 메뉴당 1,000원 할인 (점심특선, 도시락세트 제외) / 전화: 031-865-8266 / 주소: 어수로 83번길 38, 1층(생연동)",
         "sourceUrls": [
           "https://www.ddc.go.kr/ddc/contents.do?key=1570"
         ]
@@ -501,25 +255,6 @@
         ]
       },
       {
-        "id": "drift-ddc-165-소요산명품한우식당",
-        "sourceId": "ddc",
-        "sourceName": "동두천시",
-        "category": "DETAIL_RECHECK",
-        "categoryLabel": "상세정보 재확인 필요",
-        "severity": "amber",
-        "businessId": null,
-        "canonicalRowNumber": 165,
-        "businessName": "소요산명품한우식당",
-        "district": "동두천시",
-        "roadAddress": "경기도 동두천시 평화로2910번길 1(상봉암동)",
-        "reasonSummary": "동두천 공식 비교 판정: 상세정보 재확인 필요",
-        "canonicalDetail": "할인: 5% 및 음료 서비스 / 전화: 031-866-8820",
-        "officialDetail": "공식명: 소요산명품 한우식당 / 할인: 5%, 음료 서비스 / 전화: 031-866-8820 / 주소: 평화로 2910번길 1(상봉암동)",
-        "sourceUrls": [
-          "https://www.ddc.go.kr/ddc/contents.do?key=1570"
-        ]
-      },
-      {
         "id": "drift-ddc-166-슈퍼크리스피 동두천지행점",
         "sourceId": "ddc",
         "sourceName": "동두천시",
@@ -534,25 +269,6 @@
         "reasonSummary": "동두천 공식 비교 판정: 주소 재확인 필요",
         "canonicalDetail": "할인: 10% / 전화: 031-862-5509",
         "officialDetail": "공식명:  / 할인:  / 전화:  / 주소: ",
-        "sourceUrls": [
-          "https://www.ddc.go.kr/ddc/contents.do?key=1570"
-        ]
-      },
-      {
-        "id": "drift-ddc-167-쌍둥이족발",
-        "sourceId": "ddc",
-        "sourceName": "동두천시",
-        "category": "DETAIL_RECHECK",
-        "categoryLabel": "상세정보 재확인 필요",
-        "severity": "amber",
-        "businessId": null,
-        "canonicalRowNumber": 167,
-        "businessName": "쌍둥이족발",
-        "district": "동두천시",
-        "roadAddress": "경기도 동두천시 생연로122, 1층(생연동)",
-        "reasonSummary": "동두천 공식 비교 판정: 상세정보 재확인 필요",
-        "canonicalDetail": "할인: 10% (포장·방문) / 전화: 031-863-4593",
-        "officialDetail": "공식명: 쌍둥이족발 / 할인: 10% (포장, 방문 시) / 전화: 031-863-4593 / 주소: 생연로 122, 1층(생연동)",
         "sourceUrls": [
           "https://www.ddc.go.kr/ddc/contents.do?key=1570"
         ]
@@ -615,25 +331,6 @@
         ]
       },
       {
-        "id": "drift-ddc-179-초코파이",
-        "sourceId": "ddc",
-        "sourceName": "동두천시",
-        "category": "DETAIL_RECHECK",
-        "categoryLabel": "상세정보 재확인 필요",
-        "severity": "amber",
-        "businessId": null,
-        "canonicalRowNumber": 179,
-        "businessName": "초코파이",
-        "district": "동두천시",
-        "roadAddress": "경기도 동두천시 큰시장로 42(생연동)",
-        "reasonSummary": "동두천 공식 비교 판정: 상세정보 재확인 필요",
-        "canonicalDetail": "할인: 10%(포장·방문) / 전화: 031-861-7922",
-        "officialDetail": "공식명: 초코파이 / 할인: 10% (포장, 방문 시) / 전화: 031-861-7922 / 주소: 큰시장로 42(생연동)",
-        "sourceUrls": [
-          "https://www.ddc.go.kr/ddc/contents.do?key=1570"
-        ]
-      },
-      {
         "id": "drift-ddc-183-팔각도 동두천지행점",
         "sourceId": "ddc",
         "sourceName": "동두천시",
@@ -648,44 +345,6 @@
         "reasonSummary": "동두천 공식 비교 판정: 주소 재확인 필요",
         "canonicalDetail": "할인: 10% / 전화: 0507-1388-8121",
         "officialDetail": "공식명:  / 할인:  / 전화:  / 주소: ",
-        "sourceUrls": [
-          "https://www.ddc.go.kr/ddc/contents.do?key=1570"
-        ]
-      },
-      {
-        "id": "drift-ddc-184-페리카나역전점",
-        "sourceId": "ddc",
-        "sourceName": "동두천시",
-        "category": "DETAIL_RECHECK",
-        "categoryLabel": "상세정보 재확인 필요",
-        "severity": "amber",
-        "businessId": null,
-        "canonicalRowNumber": 184,
-        "businessName": "페리카나역전점",
-        "district": "동두천시",
-        "roadAddress": "경기도 동두천시 생연로120(생연동)",
-        "reasonSummary": "동두천 공식 비교 판정: 상세정보 재확인 필요",
-        "canonicalDetail": "할인: 10% (포장·방문) / 전화: 031-862-2973",
-        "officialDetail": "공식명: 페리카나역전점 / 할인: 10% (포장, 방문 시) / 전화: 031-862-2973 / 주소: 생연로 120(생연동)",
-        "sourceUrls": [
-          "https://www.ddc.go.kr/ddc/contents.do?key=1570"
-        ]
-      },
-      {
-        "id": "drift-ddc-185-페리카나 터미널점",
-        "sourceId": "ddc",
-        "sourceName": "동두천시",
-        "category": "DETAIL_RECHECK",
-        "categoryLabel": "상세정보 재확인 필요",
-        "severity": "amber",
-        "businessId": null,
-        "canonicalRowNumber": 185,
-        "businessName": "페리카나 터미널점",
-        "district": "동두천시",
-        "roadAddress": "경기도 동두천시 중앙로265번길 15(생연동)",
-        "reasonSummary": "동두천 공식 비교 판정: 상세정보 재확인 필요",
-        "canonicalDetail": "할인: 10% (포장·방문) / 전화: 031-862-7853",
-        "officialDetail": "공식명: 페리카나 터미널점 / 할인: 10% / 전화: 031-862-7853 / 주소: 중앙로265번길 15(생연동)",
         "sourceUrls": [
           "https://www.ddc.go.kr/ddc/contents.do?key=1570"
         ]
@@ -710,82 +369,6 @@
         ]
       },
       {
-        "id": "drift-ddc-1359-미소박스",
-        "sourceId": "ddc",
-        "sourceName": "동두천시",
-        "category": "DETAIL_RECHECK",
-        "categoryLabel": "상세정보 재확인 필요",
-        "severity": "amber",
-        "businessId": null,
-        "canonicalRowNumber": 1359,
-        "businessName": "미소박스",
-        "district": "동두천시",
-        "roadAddress": "경기도 동두천시 평화로 2914-11, 1층(상봉암동)",
-        "reasonSummary": "동두천 공식 비교 판정: 상세정보 재확인 필요",
-        "canonicalDetail": "할인: 10% / 전화: ",
-        "officialDetail": "공식명: 미소박스 / 할인: 10% / 전화: - / 주소: 평화로 2914-11, 1층(상봉암동)",
-        "sourceUrls": [
-          "https://www.ddc.go.kr/ddc/contents.do?key=1570"
-        ]
-      },
-      {
-        "id": "drift-ddc-1362-본스PC방",
-        "sourceId": "ddc",
-        "sourceName": "동두천시",
-        "category": "DETAIL_RECHECK",
-        "categoryLabel": "상세정보 재확인 필요",
-        "severity": "amber",
-        "businessId": null,
-        "canonicalRowNumber": 1362,
-        "businessName": "본스PC방",
-        "district": "동두천시",
-        "roadAddress": "경기도 동두천시 지행로61, 5층(지행동, 한승빌딩)",
-        "reasonSummary": "동두천 공식 비교 판정: 상세정보 재확인 필요",
-        "canonicalDetail": "할인: 정액권 2,000원 할인 / 전화: ",
-        "officialDetail": "공식명: 본스PC방 / 할인: 정액권 2,000원 할인 / 전화: - / 주소: 지행로61, 5층(지행동, 한승빌딩)",
-        "sourceUrls": [
-          "https://www.ddc.go.kr/ddc/contents.do?key=1570"
-        ]
-      },
-      {
-        "id": "drift-paju-109-이승옥 냉 돈돼지",
-        "sourceId": "paju",
-        "sourceName": "파주시",
-        "category": "DETAIL_RECHECK",
-        "categoryLabel": "상세정보 재확인 필요",
-        "severity": "amber",
-        "businessId": null,
-        "canonicalRowNumber": 109,
-        "businessName": "이승옥 냉 돈돼지",
-        "district": "파주시",
-        "roadAddress": "파주시 평화로 8 (금촌동)",
-        "reasonSummary": "파주 공식 비교 판정: 상세정보 재확인 필요",
-        "canonicalDetail": "할인: 10%할인 / 전화: ",
-        "officialDetail": "공식명: 이승옥 냉 돈돼지 / 전화: - / 주소: 파주시 평화로 8 (금촌동)",
-        "sourceUrls": [
-          "https://www.paju.go.kr/user/soldier/BD_discountStoreList.do?q_ctgCd=1001"
-        ]
-      },
-      {
-        "id": "drift-paju-211-별하(BYULHA)",
-        "sourceId": "paju",
-        "sourceName": "파주시",
-        "category": "DETAIL_RECHECK",
-        "categoryLabel": "상세정보 재확인 필요",
-        "severity": "amber",
-        "businessId": null,
-        "canonicalRowNumber": 211,
-        "businessName": "별하(BYULHA)",
-        "district": "파주시",
-        "roadAddress": "파주시 문산읍 방촌로 1744 (파주힐스테이트1차) 에이상가동 지하1층 104호",
-        "reasonSummary": "파주 공식 비교 판정: 상세정보 재확인 필요",
-        "canonicalDetail": "할인: 5%할인 / 전화: ",
-        "officialDetail": "공식명: 별하(BYULHA) / 전화: - / 주소: 파주시 문산읍 방촌로 1744 (파주힐스테이트1차) 에이상가동 지하1층 104호",
-        "sourceUrls": [
-          "https://www.paju.go.kr/user/soldier/BD_discountStoreList.do?q_ctgCd=1001"
-        ]
-      },
-      {
         "id": "drift-paju-216-숯불에닭 문산점",
         "sourceId": "paju",
         "sourceName": "파주시",
@@ -800,177 +383,6 @@
         "reasonSummary": "파주 공식 비교 판정: 상세정보 재확인 필요",
         "canonicalDetail": "할인: 사이드 메뉴 서비스 / 전화: 031-953-3660",
         "officialDetail": "공식명: 숯불에닭 문산점 / 전화: - / 주소: 파주시 문산읍 문산로40번길 41 상가 118호, 119호",
-        "sourceUrls": [
-          "https://www.paju.go.kr/user/soldier/BD_discountStoreList.do?q_ctgCd=1001"
-        ]
-      },
-      {
-        "id": "drift-paju-230-더벅머리",
-        "sourceId": "paju",
-        "sourceName": "파주시",
-        "category": "DETAIL_RECHECK",
-        "categoryLabel": "상세정보 재확인 필요",
-        "severity": "amber",
-        "businessId": null,
-        "canonicalRowNumber": 230,
-        "businessName": "더벅머리",
-        "district": "파주시",
-        "roadAddress": "파주시 법원읍 사임당로 864 1층",
-        "reasonSummary": "파주 공식 비교 판정: 상세정보 재확인 필요",
-        "canonicalDetail": "할인: 10% 할인 / 전화: ",
-        "officialDetail": "공식명: 더벅머리 / 전화: - / 주소: 파주시 법원읍 사임당로 864 1층",
-        "sourceUrls": [
-          "https://www.paju.go.kr/user/soldier/BD_discountStoreList.do?q_ctgCd=1004"
-        ]
-      },
-      {
-        "id": "drift-paju-236-이혜숙헤어",
-        "sourceId": "paju",
-        "sourceName": "파주시",
-        "category": "DETAIL_RECHECK",
-        "categoryLabel": "상세정보 재확인 필요",
-        "severity": "amber",
-        "businessId": null,
-        "canonicalRowNumber": 236,
-        "businessName": "이혜숙헤어",
-        "district": "파주시",
-        "roadAddress": "파주시 법원읍 사임당로 839 1층",
-        "reasonSummary": "파주 공식 비교 판정: 상세정보 재확인 필요",
-        "canonicalDetail": "할인: 10% 할인 / 전화: ",
-        "officialDetail": "공식명: 이혜숙헤어 / 전화: - / 주소: 파주시 법원읍 사임당로 839 1층",
-        "sourceUrls": [
-          "https://www.paju.go.kr/user/soldier/BD_discountStoreList.do?q_ctgCd=1004"
-        ]
-      },
-      {
-        "id": "drift-paju-254-장단콩콩사임당두부 3호점",
-        "sourceId": "paju",
-        "sourceName": "파주시",
-        "category": "DETAIL_RECHECK",
-        "categoryLabel": "상세정보 재확인 필요",
-        "severity": "amber",
-        "businessId": null,
-        "canonicalRowNumber": 254,
-        "businessName": "장단콩콩사임당두부 3호점",
-        "district": "파주시",
-        "roadAddress": "파주시 법원읍 애룡길 179-6 1층",
-        "reasonSummary": "파주 공식 비교 판정: 상세정보 재확인 필요",
-        "canonicalDetail": "할인: 10% 할인 / 전화: ",
-        "officialDetail": "공식명: 장단콩콩사임당두부 3호점 / 전화: - / 주소: 파주시 법원읍 애룡길 179-6 1층",
-        "sourceUrls": [
-          "https://www.paju.go.kr/user/soldier/BD_discountStoreList.do?q_ctgCd=1001"
-        ]
-      },
-      {
-        "id": "drift-paju-262-7042 카페",
-        "sourceId": "paju",
-        "sourceName": "파주시",
-        "category": "DETAIL_RECHECK",
-        "categoryLabel": "상세정보 재확인 필요",
-        "severity": "amber",
-        "businessId": null,
-        "canonicalRowNumber": 262,
-        "businessName": "7042 카페",
-        "district": "파주시",
-        "roadAddress": "파주시 법원읍 사임당로770번길 27 1층",
-        "reasonSummary": "파주 공식 비교 판정: 상세정보 재확인 필요",
-        "canonicalDetail": "할인: 10% 할인 / 전화: ",
-        "officialDetail": "공식명: 7042 카페 / 전화: - / 주소: 파주시 법원읍 사임당로770번길 27 1층",
-        "sourceUrls": [
-          "https://www.paju.go.kr/user/soldier/BD_discountStoreList.do?q_ctgCd=1001"
-        ]
-      },
-      {
-        "id": "drift-paju-264-커피먹고가세",
-        "sourceId": "paju",
-        "sourceName": "파주시",
-        "category": "DETAIL_RECHECK",
-        "categoryLabel": "상세정보 재확인 필요",
-        "severity": "amber",
-        "businessId": null,
-        "canonicalRowNumber": 264,
-        "businessName": "커피먹고가세",
-        "district": "파주시",
-        "roadAddress": "파주시 법원읍 애룡길 179-11 1층",
-        "reasonSummary": "파주 공식 비교 판정: 상세정보 재확인 필요",
-        "canonicalDetail": "할인: 10% 할인 / 전화: ",
-        "officialDetail": "공식명: 커피먹고가세 / 전화: - / 주소: 파주시 법원읍 애룡길 179-11 1층",
-        "sourceUrls": [
-          "https://www.paju.go.kr/user/soldier/BD_discountStoreList.do?q_ctgCd=1001"
-        ]
-      },
-      {
-        "id": "drift-paju-375-삼산회관 파주운정가람마을점",
-        "sourceId": "paju",
-        "sourceName": "파주시",
-        "category": "DETAIL_RECHECK",
-        "categoryLabel": "상세정보 재확인 필요",
-        "severity": "amber",
-        "businessId": null,
-        "canonicalRowNumber": 375,
-        "businessName": "삼산회관 파주운정가람마을점",
-        "district": "파주시",
-        "roadAddress": "파주시 가람로51번길 16-30 (와동동) 102호",
-        "reasonSummary": "파주 공식 비교 판정: 상세정보 재확인 필요",
-        "canonicalDetail": "할인: 10% 할인 / 전화: ",
-        "officialDetail": "공식명: 삼산회관 파주운정가람마을점 / 전화: - / 주소: 파주시 가람로51번길 16-30 (와동동) 102호",
-        "sourceUrls": [
-          "https://www.paju.go.kr/user/soldier/BD_discountStoreList.do?q_ctgCd=1001"
-        ]
-      },
-      {
-        "id": "drift-paju-412-애플트리",
-        "sourceId": "paju",
-        "sourceName": "파주시",
-        "category": "DETAIL_RECHECK",
-        "categoryLabel": "상세정보 재확인 필요",
-        "severity": "amber",
-        "businessId": null,
-        "canonicalRowNumber": 412,
-        "businessName": "애플트리",
-        "district": "파주시",
-        "roadAddress": "파주시 적성면 국사로 293",
-        "reasonSummary": "파주 공식 비교 판정: 상세정보 재확인 필요",
-        "canonicalDetail": "할인: 10%할인 / 전화: ",
-        "officialDetail": "공식명: 애플트리 / 전화: - / 주소: 파주시 적성면 국사로 293",
-        "sourceUrls": [
-          "https://www.paju.go.kr/user/soldier/BD_discountStoreList.do?q_ctgCd=1001"
-        ]
-      },
-      {
-        "id": "drift-paju-417-파주풀빌라워라밸호스텔",
-        "sourceId": "paju",
-        "sourceName": "파주시",
-        "category": "DETAIL_RECHECK",
-        "categoryLabel": "상세정보 재확인 필요",
-        "severity": "amber",
-        "businessId": null,
-        "canonicalRowNumber": 417,
-        "businessName": "파주풀빌라워라밸호스텔",
-        "district": "파주시",
-        "roadAddress": "파주시 탄현면 엘지로 709",
-        "reasonSummary": "파주 공식 비교 판정: 상세정보 재확인 필요",
-        "canonicalDetail": "할인: 10%할인 / 전화: ",
-        "officialDetail": "공식명: 파주풀빌라워라밸호스텔 / 전화: - / 주소: 파주시 탄현면 엘지로 709",
-        "sourceUrls": [
-          "https://www.paju.go.kr/user/soldier/BD_discountStoreList.do?q_ctgCd=1002"
-        ]
-      },
-      {
-        "id": "drift-paju-445-뚱이네",
-        "sourceId": "paju",
-        "sourceName": "파주시",
-        "category": "DETAIL_RECHECK",
-        "categoryLabel": "상세정보 재확인 필요",
-        "severity": "amber",
-        "businessId": null,
-        "canonicalRowNumber": 445,
-        "businessName": "뚱이네",
-        "district": "파주시",
-        "roadAddress": "파주시 파주읍 교육길 45-32 나동 102호",
-        "reasonSummary": "파주 공식 비교 판정: 상세정보 재확인 필요",
-        "canonicalDetail": "할인: 콜라+공기밥 제공+모든 메뉴 곱빼기 / 전화: ",
-        "officialDetail": "공식명: 뚱이네 / 전화: - / 주소: 파주시 파주읍 교육길 45-32 나동 102호",
         "sourceUrls": [
           "https://www.paju.go.kr/user/soldier/BD_discountStoreList.do?q_ctgCd=1001"
         ]
@@ -1020,35 +432,7 @@
         ]
       },
       {
-        "id": "new-mma-4-3572",
-        "sourceId": "mma",
-        "sourceName": "병무청 나라사랑가게",
-        "institutionCode": "3572",
-        "businessName": "강남브랜드안과 인천",
-        "roadAddress": "인천광역시부평구시장로32(부평동, 2층,3층)",
-        "phone": "02-2088-3845",
-        "category": "병원",
-        "regionalOffice": "인천",
-        "sourceUrls": [
-          "https://www.mma.go.kr/about/udgg/list.do?mc=mma0003357"
-        ]
-      },
-      {
-        "id": "new-mma-5-6005",
-        "sourceId": "mma",
-        "sourceName": "병무청 나라사랑가게",
-        "institutionCode": "6005",
-        "businessName": "강남조은눈안과",
-        "roadAddress": "서울특별시강남구테헤란로107길7층 (삼성동, 메디타워)",
-        "phone": "02-535-8001",
-        "category": "병원",
-        "regionalOffice": "서울",
-        "sourceUrls": [
-          "https://www.mma.go.kr/about/udgg/list.do?mc=mma0003357"
-        ]
-      },
-      {
-        "id": "new-mma-6-5132",
+        "id": "new-mma-4-5132",
         "sourceId": "mma",
         "sourceName": "병무청 나라사랑가게",
         "institutionCode": "5132",
@@ -1062,119 +446,7 @@
         ]
       },
       {
-        "id": "new-mma-7-2398",
-        "sourceId": "mma",
-        "sourceName": "병무청 나라사랑가게",
-        "institutionCode": "2398",
-        "businessName": "건인약국",
-        "roadAddress": "경기도안양시 동안구인덕원로24- 56(관양동)",
-        "phone": "031-423-1185",
-        "category": "기타",
-        "regionalOffice": "경인",
-        "sourceUrls": [
-          "https://www.mma.go.kr/about/udgg/list.do?mc=mma0003357"
-        ]
-      },
-      {
-        "id": "new-mma-8-2450",
-        "sourceId": "mma",
-        "sourceName": "병무청 나라사랑가게",
-        "institutionCode": "2450",
-        "businessName": "경희안경콘택트",
-        "roadAddress": "서울특별시동대문구이문로43- 0(회기동)",
-        "phone": "02-967-7735",
-        "category": "안경점",
-        "regionalOffice": "서울",
-        "sourceUrls": [
-          "https://www.mma.go.kr/about/udgg/list.do?mc=mma0003357"
-        ]
-      },
-      {
-        "id": "new-mma-9-3504",
-        "sourceId": "mma",
-        "sourceName": "병무청 나라사랑가게",
-        "institutionCode": "3504",
-        "businessName": "글라스밤안경 루원시티점",
-        "roadAddress": "인천광역시서해구가정로437(가정동, 305동 B121호 글라스밤안경 루원시티점)",
-        "phone": "0507-1362-2054",
-        "category": "안경점",
-        "regionalOffice": "인천",
-        "sourceUrls": [
-          "https://www.mma.go.kr/about/udgg/list.do?mc=mma0003357"
-        ]
-      },
-      {
-        "id": "new-mma-10-3546",
-        "sourceId": "mma",
-        "sourceName": "병무청 나라사랑가게",
-        "institutionCode": "3546",
-        "businessName": "뉴발란스 뉴코아팩토리아울렛 광명점",
-        "roadAddress": "경기도광명시하안로287번길8- 0(하안동, 뉴코아팩토리아울렛 2층 뉴발란스 매장)",
-        "phone": "02-3397-2411",
-        "category": "스포츠/레저",
-        "regionalOffice": "인천",
-        "sourceUrls": [
-          "https://www.mma.go.kr/about/udgg/list.do?mc=mma0003357"
-        ]
-      },
-      {
-        "id": "new-mma-11-3360",
-        "sourceId": "mma",
-        "sourceName": "병무청 나라사랑가게",
-        "institutionCode": "3360",
-        "businessName": "다비치안경 보청기 망우사거리점",
-        "roadAddress": "서울특별시중랑구망우로421(망우동)",
-        "phone": "02-433-9485",
-        "category": "안경점",
-        "regionalOffice": "서울",
-        "sourceUrls": [
-          "https://www.mma.go.kr/about/udgg/list.do?mc=mma0003357"
-        ]
-      },
-      {
-        "id": "new-mma-12-3473",
-        "sourceId": "mma",
-        "sourceName": "병무청 나라사랑가게",
-        "institutionCode": "3473",
-        "businessName": "다비치안경 주안점",
-        "roadAddress": "인천광역시미추홀구미추홀대로729(주안동, 1층 다비치안경 주안점)",
-        "phone": "032-770-0200",
-        "category": "안경점",
-        "regionalOffice": "인천",
-        "sourceUrls": [
-          "https://www.mma.go.kr/about/udgg/list.do?mc=mma0003357"
-        ]
-      },
-      {
-        "id": "new-mma-13-1264",
-        "sourceId": "mma",
-        "sourceName": "병무청 나라사랑가게",
-        "institutionCode": "1264",
-        "businessName": "닥터뷰치과(의정부역점)",
-        "roadAddress": "경기도의정부시신흥로2192층 (의정부동, 준프라자)",
-        "phone": "031-825-2828",
-        "category": "병원",
-        "regionalOffice": "경기북부",
-        "sourceUrls": [
-          "https://www.mma.go.kr/about/udgg/list.do?mc=mma0003357"
-        ]
-      },
-      {
-        "id": "new-mma-14-6261",
-        "sourceId": "mma",
-        "sourceName": "병무청 나라사랑가게",
-        "institutionCode": "6261",
-        "businessName": "대호숯불갈비",
-        "roadAddress": "경기도동두천시중앙로265번길19(생연동)",
-        "phone": "010-9174-9555",
-        "category": "음식점",
-        "regionalOffice": "경기북부",
-        "sourceUrls": [
-          "https://www.mma.go.kr/about/udgg/list.do?mc=mma0003357"
-        ]
-      },
-      {
-        "id": "new-mma-15-5052",
+        "id": "new-mma-5-5052",
         "sourceId": "mma",
         "sourceName": "병무청 나라사랑가게",
         "institutionCode": "5052",
@@ -1188,21 +460,7 @@
         ]
       },
       {
-        "id": "new-mma-16-5062",
-        "sourceId": "mma",
-        "sourceName": "병무청 나라사랑가게",
-        "institutionCode": "5062",
-        "businessName": "더플랜컴퓨터학원 평택점",
-        "roadAddress": "경기도평택시용죽3로125층 (용이동)",
-        "phone": "031-656-7901",
-        "category": "학원",
-        "regionalOffice": "경인",
-        "sourceUrls": [
-          "https://www.mma.go.kr/about/udgg/list.do?mc=mma0003357"
-        ]
-      },
-      {
-        "id": "new-mma-17-2399",
+        "id": "new-mma-6-2399",
         "sourceId": "mma",
         "sourceName": "병무청 나라사랑가게",
         "institutionCode": "2399",
@@ -1216,35 +474,7 @@
         ]
       },
       {
-        "id": "new-mma-18-5066",
-        "sourceId": "mma",
-        "sourceName": "병무청 나라사랑가게",
-        "institutionCode": "5066",
-        "businessName": "동탄영진아이티학원",
-        "roadAddress": "경기도화성시 동탄구동탄대로시범길148- 54503호(청계동)",
-        "phone": "",
-        "category": "학원",
-        "regionalOffice": "경인",
-        "sourceUrls": [
-          "https://www.mma.go.kr/about/udgg/list.do?mc=mma0003357"
-        ]
-      },
-      {
-        "id": "new-mma-19-6262",
-        "sourceId": "mma",
-        "sourceName": "병무청 나라사랑가게",
-        "institutionCode": "6262",
-        "businessName": "롯데리아 동두천점",
-        "roadAddress": "경기도동두천시중앙로270(생연동)",
-        "phone": "031-864-4343",
-        "category": "음식점",
-        "regionalOffice": "경기북부",
-        "sourceUrls": [
-          "https://www.mma.go.kr/about/udgg/list.do?mc=mma0003357"
-        ]
-      },
-      {
-        "id": "new-mma-20-5718",
+        "id": "new-mma-7-5718",
         "sourceId": "mma",
         "sourceName": "병무청 나라사랑가게",
         "institutionCode": "5718",
@@ -1258,7 +488,7 @@
         ]
       },
       {
-        "id": "new-mma-21-5658",
+        "id": "new-mma-8-5658",
         "sourceId": "mma",
         "sourceName": "병무청 나라사랑가게",
         "institutionCode": "5658",
@@ -1272,21 +502,7 @@
         ]
       },
       {
-        "id": "new-mma-22-5680",
-        "sourceId": "mma",
-        "sourceName": "병무청 나라사랑가게",
-        "institutionCode": "5680",
-        "businessName": "롯데시네마 수원",
-        "roadAddress": "경기도수원시 권선구세화로1345층 (서둔동)",
-        "phone": "1544-8855",
-        "category": "문화",
-        "regionalOffice": "경인",
-        "sourceUrls": [
-          "https://www.mma.go.kr/about/udgg/list.do?mc=mma0003357"
-        ]
-      },
-      {
-        "id": "new-mma-23-5684",
+        "id": "new-mma-9-5684",
         "sourceId": "mma",
         "sourceName": "병무청 나라사랑가게",
         "institutionCode": "5684",
@@ -1300,7 +516,7 @@
         ]
       },
       {
-        "id": "new-mma-24-5704",
+        "id": "new-mma-10-5704",
         "sourceId": "mma",
         "sourceName": "병무청 나라사랑가게",
         "institutionCode": "5704",
@@ -1314,7 +530,7 @@
         ]
       },
       {
-        "id": "new-mma-25-5677",
+        "id": "new-mma-11-5677",
         "sourceId": "mma",
         "sourceName": "병무청 나라사랑가게",
         "institutionCode": "5677",
@@ -1328,7 +544,7 @@
         ]
       },
       {
-        "id": "new-mma-26-5644",
+        "id": "new-mma-12-5644",
         "sourceId": "mma",
         "sourceName": "병무청 나라사랑가게",
         "institutionCode": "5644",
@@ -1342,7 +558,7 @@
         ]
       },
       {
-        "id": "new-mma-27-5897",
+        "id": "new-mma-13-5897",
         "sourceId": "mma",
         "sourceName": "병무청 나라사랑가게",
         "institutionCode": "5897",
@@ -1356,35 +572,7 @@
         ]
       },
       {
-        "id": "new-mma-28-5961",
-        "sourceId": "mma",
-        "sourceName": "병무청 나라사랑가게",
-        "institutionCode": "5961",
-        "businessName": "매직짐",
-        "roadAddress": "서울특별시강동구양재대로1657- 111~2층 (명일동)",
-        "phone": "02-3426-5510",
-        "category": "스포츠/레저",
-        "regionalOffice": "서울",
-        "sourceUrls": [
-          "https://www.mma.go.kr/about/udgg/list.do?mc=mma0003357"
-        ]
-      },
-      {
-        "id": "new-mma-29-6221",
-        "sourceId": "mma",
-        "sourceName": "병무청 나라사랑가게",
-        "institutionCode": "6221",
-        "businessName": "메꿀다이어트짐망포점",
-        "roadAddress": "경기도수원시 영통구영통로90번길4- 93층 (망포동)",
-        "phone": "",
-        "category": "스포츠/레저",
-        "regionalOffice": "경인",
-        "sourceUrls": [
-          "https://www.mma.go.kr/about/udgg/list.do?mc=mma0003357"
-        ]
-      },
-      {
-        "id": "new-mma-30-3152",
+        "id": "new-mma-14-3152",
         "sourceId": "mma",
         "sourceName": "병무청 나라사랑가게",
         "institutionCode": "3152",
@@ -1398,7 +586,7 @@
         ]
       },
       {
-        "id": "new-mma-31-1894",
+        "id": "new-mma-15-1894",
         "sourceId": "mma",
         "sourceName": "병무청 나라사랑가게",
         "institutionCode": "1894",
@@ -1412,21 +600,7 @@
         ]
       },
       {
-        "id": "new-mma-32-6264",
-        "sourceId": "mma",
-        "sourceName": "병무청 나라사랑가게",
-        "institutionCode": "6264",
-        "businessName": "보배헤어샵",
-        "roadAddress": "경기도동두천시중앙로286번길21- 3(생연동)",
-        "phone": "010-9167-9828",
-        "category": "미용실",
-        "regionalOffice": "경기북부",
-        "sourceUrls": [
-          "https://www.mma.go.kr/about/udgg/list.do?mc=mma0003357"
-        ]
-      },
-      {
-        "id": "new-mma-33-2996",
+        "id": "new-mma-16-2996",
         "sourceId": "mma",
         "sourceName": "병무청 나라사랑가게",
         "institutionCode": "2996",
@@ -1440,7 +614,7 @@
         ]
       },
       {
-        "id": "new-mma-34-3061",
+        "id": "new-mma-17-3061",
         "sourceId": "mma",
         "sourceName": "병무청 나라사랑가게",
         "institutionCode": "3061",
@@ -1454,7 +628,7 @@
         ]
       },
       {
-        "id": "new-mma-35-5966",
+        "id": "new-mma-18-5966",
         "sourceId": "mma",
         "sourceName": "병무청 나라사랑가게",
         "institutionCode": "5966",
@@ -1468,21 +642,7 @@
         ]
       },
       {
-        "id": "new-mma-36-5030",
-        "sourceId": "mma",
-        "sourceName": "병무청 나라사랑가게",
-        "institutionCode": "5030",
-        "businessName": "상아컴퓨터학원",
-        "roadAddress": "인천광역시계양구경명대로1124(계산동, 명인프라자 501호)",
-        "phone": "032-541-0131",
-        "category": "학원",
-        "regionalOffice": "인천",
-        "sourceUrls": [
-          "https://www.mma.go.kr/about/udgg/list.do?mc=mma0003357"
-        ]
-      },
-      {
-        "id": "new-mma-37-1929",
+        "id": "new-mma-19-1929",
         "sourceId": "mma",
         "sourceName": "병무청 나라사랑가게",
         "institutionCode": "1929",
@@ -1496,7 +656,7 @@
         ]
       },
       {
-        "id": "new-mma-38-6238",
+        "id": "new-mma-20-6238",
         "sourceId": "mma",
         "sourceName": "병무청 나라사랑가게",
         "institutionCode": "6238",
@@ -1510,35 +670,7 @@
         ]
       },
       {
-        "id": "new-mma-39-1517",
-        "sourceId": "mma",
-        "sourceName": "병무청 나라사랑가게",
-        "institutionCode": "1517",
-        "businessName": "서울에이스병원",
-        "roadAddress": "경기도남양주시다산중앙로145- 9(다산동, 에이스병원 빌딩)",
-        "phone": "1577-7558",
-        "category": "병원",
-        "regionalOffice": "경기북부",
-        "sourceUrls": [
-          "https://www.mma.go.kr/about/udgg/list.do?mc=mma0003357"
-        ]
-      },
-      {
-        "id": "new-mma-40-5189",
-        "sourceId": "mma",
-        "sourceName": "병무청 나라사랑가게",
-        "institutionCode": "5189",
-        "businessName": "스마트안경 콘택트",
-        "roadAddress": "경기도안양시 만안구박달로523(박달동)",
-        "phone": "031-448-3005",
-        "category": "안경점",
-        "regionalOffice": "경인",
-        "sourceUrls": [
-          "https://www.mma.go.kr/about/udgg/list.do?mc=mma0003357"
-        ]
-      },
-      {
-        "id": "new-mma-41-6031",
+        "id": "new-mma-21-6031",
         "sourceId": "mma",
         "sourceName": "병무청 나라사랑가게",
         "institutionCode": "6031",
@@ -1552,7 +684,7 @@
         ]
       },
       {
-        "id": "new-mma-42-3555",
+        "id": "new-mma-22-3555",
         "sourceId": "mma",
         "sourceName": "병무청 나라사랑가게",
         "institutionCode": "3555",
@@ -1566,7 +698,7 @@
         ]
       },
       {
-        "id": "new-mma-43-2967",
+        "id": "new-mma-23-2967",
         "sourceId": "mma",
         "sourceName": "병무청 나라사랑가게",
         "institutionCode": "2967",
@@ -1580,7 +712,7 @@
         ]
       },
       {
-        "id": "new-mma-44-2498",
+        "id": "new-mma-24-2498",
         "sourceId": "mma",
         "sourceName": "병무청 나라사랑가게",
         "institutionCode": "2498",
@@ -1594,21 +726,7 @@
         ]
       },
       {
-        "id": "new-mma-45-6191",
-        "sourceId": "mma",
-        "sourceName": "병무청 나라사랑가게",
-        "institutionCode": "6191",
-        "businessName": "아이랩안경",
-        "roadAddress": "경기도수원시 팔달구갓매산로1271층 (매산로3가)",
-        "phone": "",
-        "category": "안경점",
-        "regionalOffice": "경인",
-        "sourceUrls": [
-          "https://www.mma.go.kr/about/udgg/list.do?mc=mma0003357"
-        ]
-      },
-      {
-        "id": "new-mma-46-2624",
+        "id": "new-mma-25-2624",
         "sourceId": "mma",
         "sourceName": "병무청 나라사랑가게",
         "institutionCode": "2624",
@@ -1622,7 +740,7 @@
         ]
       },
       {
-        "id": "new-mma-47-3514",
+        "id": "new-mma-26-3514",
         "sourceId": "mma",
         "sourceName": "병무청 나라사랑가게",
         "institutionCode": "3514",
@@ -1636,21 +754,7 @@
         ]
       },
       {
-        "id": "new-mma-48-5191",
-        "sourceId": "mma",
-        "sourceName": "병무청 나라사랑가게",
-        "institutionCode": "5191",
-        "businessName": "아이원안경원",
-        "roadAddress": "경기도성남시 분당구서현로184101-1호(서현동, LG에클라트)",
-        "phone": "031-603-0102",
-        "category": "안경점",
-        "regionalOffice": "경인",
-        "sourceUrls": [
-          "https://www.mma.go.kr/about/udgg/list.do?mc=mma0003357"
-        ]
-      },
-      {
-        "id": "new-mma-49-3512",
+        "id": "new-mma-27-3512",
         "sourceId": "mma",
         "sourceName": "병무청 나라사랑가게",
         "institutionCode": "3512",
@@ -1664,7 +768,7 @@
         ]
       },
       {
-        "id": "new-mma-50-2928",
+        "id": "new-mma-28-2928",
         "sourceId": "mma",
         "sourceName": "병무청 나라사랑가게",
         "institutionCode": "2928",
@@ -1678,7 +782,7 @@
         ]
       },
       {
-        "id": "new-mma-51-2513",
+        "id": "new-mma-29-2513",
         "sourceId": "mma",
         "sourceName": "병무청 나라사랑가게",
         "institutionCode": "2513",
@@ -1692,7 +796,7 @@
         ]
       },
       {
-        "id": "new-mma-52-2500",
+        "id": "new-mma-30-2500",
         "sourceId": "mma",
         "sourceName": "병무청 나라사랑가게",
         "institutionCode": "2500",
@@ -1706,21 +810,7 @@
         ]
       },
       {
-        "id": "new-mma-53-2401",
-        "sourceId": "mma",
-        "sourceName": "병무청 나라사랑가게",
-        "institutionCode": "2401",
-        "businessName": "안경진정성 본오점",
-        "roadAddress": "경기도안산시 상록구본오로1201층 (본오동)",
-        "phone": "0507-1413-8936",
-        "category": "안경점",
-        "regionalOffice": "경인",
-        "sourceUrls": [
-          "https://www.mma.go.kr/about/udgg/list.do?mc=mma0003357"
-        ]
-      },
-      {
-        "id": "new-mma-54-2819",
+        "id": "new-mma-31-2819",
         "sourceId": "mma",
         "sourceName": "병무청 나라사랑가게",
         "institutionCode": "2819",
@@ -1734,21 +824,7 @@
         ]
       },
       {
-        "id": "new-mma-55-3452",
-        "sourceId": "mma",
-        "sourceName": "병무청 나라사랑가게",
-        "institutionCode": "3452",
-        "businessName": "어바웃글라스 안경 서창",
-        "roadAddress": "인천광역시남동구서창남순환로215번길17- 0(서창동, 마스타프라자 118호)",
-        "phone": "0507-1444-8102",
-        "category": "안경점",
-        "regionalOffice": "인천",
-        "sourceUrls": [
-          "https://www.mma.go.kr/about/udgg/list.do?mc=mma0003357"
-        ]
-      },
-      {
-        "id": "new-mma-56-5753",
+        "id": "new-mma-32-5753",
         "sourceId": "mma",
         "sourceName": "병무청 나라사랑가게",
         "institutionCode": "5753",
@@ -1762,21 +838,7 @@
         ]
       },
       {
-        "id": "new-mma-57-5957",
-        "sourceId": "mma",
-        "sourceName": "병무청 나라사랑가게",
-        "institutionCode": "5957",
-        "businessName": "에이블짐 마곡수명산파크점",
-        "roadAddress": "서울특별시강서구수명로68- 277~10층 (내발산동, 웨스트엔드2차)",
-        "phone": "070-4367-2908",
-        "category": "스포츠/레저",
-        "regionalOffice": "서울",
-        "sourceUrls": [
-          "https://www.mma.go.kr/about/udgg/list.do?mc=mma0003357"
-        ]
-      },
-      {
-        "id": "new-mma-58-1891",
+        "id": "new-mma-33-1891",
         "sourceId": "mma",
         "sourceName": "병무청 나라사랑가게",
         "institutionCode": "1891",
@@ -1790,7 +852,7 @@
         ]
       },
       {
-        "id": "new-mma-59-5821",
+        "id": "new-mma-34-5821",
         "sourceId": "mma",
         "sourceName": "병무청 나라사랑가게",
         "institutionCode": "5821",
@@ -1804,21 +866,7 @@
         ]
       },
       {
-        "id": "new-mma-60-3211",
-        "sourceId": "mma",
-        "sourceName": "병무청 나라사랑가게",
-        "institutionCode": "3211",
-        "businessName": "연세베스트병원",
-        "roadAddress": "경기도의정부시평화로3892-8층 (호원동, 화성빌딩)",
-        "phone": "031-874-0119",
-        "category": "병원",
-        "regionalOffice": "경기북부",
-        "sourceUrls": [
-          "https://www.mma.go.kr/about/udgg/list.do?mc=mma0003357"
-        ]
-      },
-      {
-        "id": "new-mma-61-3355",
+        "id": "new-mma-35-3355",
         "sourceId": "mma",
         "sourceName": "병무청 나라사랑가게",
         "institutionCode": "3355",
@@ -1832,35 +880,7 @@
         ]
       },
       {
-        "id": "new-mma-62-6160",
-        "sourceId": "mma",
-        "sourceName": "병무청 나라사랑가게",
-        "institutionCode": "6160",
-        "businessName": "우리성원",
-        "roadAddress": "서울특별시마포구마포대로2(마포동, 11다길 11)",
-        "phone": "02-6933-8081",
-        "category": "기타",
-        "regionalOffice": "대전.충남",
-        "sourceUrls": [
-          "https://www.mma.go.kr/about/udgg/list.do?mc=mma0003357"
-        ]
-      },
-      {
-        "id": "new-mma-63-5031",
-        "sourceId": "mma",
-        "sourceName": "병무청 나라사랑가게",
-        "institutionCode": "5031",
-        "businessName": "우리컴퓨터아카데미(지점)",
-        "roadAddress": "인천광역시부평구경원대로1369(부평동)",
-        "phone": "032-343-4927",
-        "category": "학원",
-        "regionalOffice": "인천",
-        "sourceUrls": [
-          "https://www.mma.go.kr/about/udgg/list.do?mc=mma0003357"
-        ]
-      },
-      {
-        "id": "new-mma-64-6272",
+        "id": "new-mma-36-6272",
         "sourceId": "mma",
         "sourceName": "병무청 나라사랑가게",
         "institutionCode": "6272",
@@ -1874,21 +894,7 @@
         ]
       },
       {
-        "id": "new-mma-65-5111",
-        "sourceId": "mma",
-        "sourceName": "병무청 나라사랑가게",
-        "institutionCode": "5111",
-        "businessName": "으뜸50안경(아주대점)",
-        "roadAddress": "경기도수원시 영통구중부대로264- 12층 (매탄동)",
-        "phone": "031-211-1825",
-        "category": "안경점",
-        "regionalOffice": "경인",
-        "sourceUrls": [
-          "https://www.mma.go.kr/about/udgg/list.do?mc=mma0003357"
-        ]
-      },
-      {
-        "id": "new-mma-66-5036",
+        "id": "new-mma-37-5036",
         "sourceId": "mma",
         "sourceName": "병무청 나라사랑가게",
         "institutionCode": "5036",
@@ -1902,21 +908,7 @@
         ]
       },
       {
-        "id": "new-mma-67-3282",
-        "sourceId": "mma",
-        "sourceName": "병무청 나라사랑가게",
-        "institutionCode": "3282",
-        "businessName": "자생한방병원",
-        "roadAddress": "경기도수원시 영통구봉영로1587406호4,9,10층 (영통동, 다모아프라자)",
-        "phone": "031-695-8034",
-        "category": "병원",
-        "regionalOffice": "경인",
-        "sourceUrls": [
-          "https://www.mma.go.kr/about/udgg/list.do?mc=mma0003357"
-        ]
-      },
-      {
-        "id": "new-mma-68-2647",
+        "id": "new-mma-38-2647",
         "sourceId": "mma",
         "sourceName": "병무청 나라사랑가게",
         "institutionCode": "2647",
@@ -1930,21 +922,7 @@
         ]
       },
       {
-        "id": "new-mma-69-2644",
-        "sourceId": "mma",
-        "sourceName": "병무청 나라사랑가게",
-        "institutionCode": "2644",
-        "businessName": "짐원컴퍼니(운정본점)",
-        "roadAddress": "경기도파주시책향기로5737,8층 (목동동, 월드타워3)",
-        "phone": "031-946-9679",
-        "category": "스포츠/레저",
-        "regionalOffice": "경기북부",
-        "sourceUrls": [
-          "https://www.mma.go.kr/about/udgg/list.do?mc=mma0003357"
-        ]
-      },
-      {
-        "id": "new-mma-70-2649",
+        "id": "new-mma-39-2649",
         "sourceId": "mma",
         "sourceName": "병무청 나라사랑가게",
         "institutionCode": "2649",
@@ -1958,7 +936,7 @@
         ]
       },
       {
-        "id": "new-mma-71-2646",
+        "id": "new-mma-40-2646",
         "sourceId": "mma",
         "sourceName": "병무청 나라사랑가게",
         "institutionCode": "2646",
@@ -1972,35 +950,7 @@
         ]
       },
       {
-        "id": "new-mma-72-2822",
-        "sourceId": "mma",
-        "sourceName": "병무청 나라사랑가게",
-        "institutionCode": "2822",
-        "businessName": "짐원휘트니스(구래2호점)",
-        "roadAddress": "경기도김포시김포한강8로400(구래동, 홍은프라자 4층)",
-        "phone": "031-998-9679",
-        "category": "스포츠/레저",
-        "regionalOffice": "인천",
-        "sourceUrls": [
-          "https://www.mma.go.kr/about/udgg/list.do?mc=mma0003357"
-        ]
-      },
-      {
-        "id": "new-mma-73-6042",
-        "sourceId": "mma",
-        "sourceName": "병무청 나라사랑가게",
-        "institutionCode": "6042",
-        "businessName": "짐코사트 명일점",
-        "roadAddress": "서울특별시강동구양재대로145길6지하 1층 (명일동)",
-        "phone": "",
-        "category": "스포츠/레저",
-        "regionalOffice": "서울",
-        "sourceUrls": [
-          "https://www.mma.go.kr/about/udgg/list.do?mc=mma0003357"
-        ]
-      },
-      {
-        "id": "new-mma-74-6040",
+        "id": "new-mma-41-6040",
         "sourceId": "mma",
         "sourceName": "병무청 나라사랑가게",
         "institutionCode": "6040",
@@ -2014,21 +964,7 @@
         ]
       },
       {
-        "id": "new-mma-75-6041",
-        "sourceId": "mma",
-        "sourceName": "병무청 나라사랑가게",
-        "institutionCode": "6041",
-        "businessName": "짐코사트 수유점",
-        "roadAddress": "서울특별시강북구수유로813층 (수유동)",
-        "phone": "0507-1308-4535",
-        "category": "스포츠/레저",
-        "regionalOffice": "서울",
-        "sourceUrls": [
-          "https://www.mma.go.kr/about/udgg/list.do?mc=mma0003357"
-        ]
-      },
-      {
-        "id": "new-mma-76-6151",
+        "id": "new-mma-42-6151",
         "sourceId": "mma",
         "sourceName": "병무청 나라사랑가게",
         "institutionCode": "6151",
@@ -2042,7 +978,7 @@
         ]
       },
       {
-        "id": "new-mma-77-6215",
+        "id": "new-mma-43-6215",
         "sourceId": "mma",
         "sourceName": "병무청 나라사랑가게",
         "institutionCode": "6215",
@@ -2056,21 +992,7 @@
         ]
       },
       {
-        "id": "new-mma-78-6276",
-        "sourceId": "mma",
-        "sourceName": "병무청 나라사랑가게",
-        "institutionCode": "6276",
-        "businessName": "통큰부대찌개",
-        "roadAddress": "경기도동두천시생연로39- 60(지행동)",
-        "phone": "031-868-4270",
-        "category": "음식점",
-        "regionalOffice": "경기북부",
-        "sourceUrls": [
-          "https://www.mma.go.kr/about/udgg/list.do?mc=mma0003357"
-        ]
-      },
-      {
-        "id": "new-mma-79-5193",
+        "id": "new-mma-44-5193",
         "sourceId": "mma",
         "sourceName": "병무청 나라사랑가게",
         "institutionCode": "5193",
@@ -2084,35 +1006,7 @@
         ]
       },
       {
-        "id": "new-mma-80-1421",
-        "sourceId": "mma",
-        "sourceName": "병무청 나라사랑가게",
-        "institutionCode": "1421",
-        "businessName": "푸른세상안과(인천본점)",
-        "roadAddress": "인천광역시남동구인하로497- 5(구월동)",
-        "phone": "032-431-9999",
-        "category": "병원",
-        "regionalOffice": "인천",
-        "sourceUrls": [
-          "https://www.mma.go.kr/about/udgg/list.do?mc=mma0003357"
-        ]
-      },
-      {
-        "id": "new-mma-81-1915",
-        "sourceId": "mma",
-        "sourceName": "병무청 나라사랑가게",
-        "institutionCode": "1915",
-        "businessName": "플랜튜드 용산",
-        "roadAddress": "서울특별시용산구한강대로23길55(한강로3가, 아이파크몰테이스트파크 7층)",
-        "phone": "050-71390-0798",
-        "category": "음식점",
-        "regionalOffice": "병무",
-        "sourceUrls": [
-          "https://www.mma.go.kr/about/udgg/list.do?mc=mma0003357"
-        ]
-      },
-      {
-        "id": "new-mma-82-5594",
+        "id": "new-mma-45-5594",
         "sourceId": "mma",
         "sourceName": "병무청 나라사랑가게",
         "institutionCode": "5594",
@@ -2124,36 +1018,22 @@
         "sourceUrls": [
           "https://www.mma.go.kr/about/udgg/list.do?mc=mma0003357"
         ]
-      },
-      {
-        "id": "new-mma-83-3009",
-        "sourceId": "mma",
-        "sourceName": "병무청 나라사랑가게",
-        "institutionCode": "3009",
-        "businessName": "한국실용아트 버닝협회",
-        "roadAddress": "서울특별시중랑구봉화산로221- 0(신내동, (동성타워 1층 109호))",
-        "phone": "0507-1317-5902",
-        "category": "기타",
-        "regionalOffice": "서울",
-        "sourceUrls": [
-          "https://www.mma.go.kr/about/udgg/list.do?mc=mma0003357"
-        ]
       }
     ]
   },
   "ReviewQueue": null,
   "CanonicalBacklog": {
     "Summary": {
-      "CanonicalTotalCount": 1375,
-      "SeedActiveCount": 1264,
-      "SeedMatchedCount": 1264,
-      "ExactPinCount": 1247,
-      "UnpinnedInAppCount": 17,
-      "HeldCount": 111,
-      "CoordRecheckCount": 47,
-      "OutdatedOrOcrCount": 38,
+      "CanonicalTotalCount": 1416,
+      "SeedActiveCount": 1330,
+      "SeedMatchedCount": 1330,
+      "ExactPinCount": 1314,
+      "UnpinnedInAppCount": 16,
+      "HeldCount": 86,
+      "CoordRecheckCount": 36,
+      "OutdatedOrOcrCount": 24,
       "UnofficialSourceCount": 26,
-      "TotalBacklogCount": 128
+      "TotalBacklogCount": 102
     },
     "Items": [
       {
@@ -2424,7 +1304,7 @@
         "lastVerifiedAt": "2026-09-06",
         "reasonDetail": "앱 목록·검색에는 노출되지만 좌표가 확정되지 않아 지도 마커(핀)가 숨겨진 상태입니다.",
         "sourceUrls": [
-          "https://www.yangju.go.kr/health/selectBbsNttView.do?key=2716&bbsNo=81&nttNo=208699",
+          "https://www.yangju.go.kr/health/selectBbsNttView.do?key=2716&bbsNo=81&nttNo=210303",
           "https://www.yangju.go.kr/health/downloadBbsFile.do?key=2716&bbsNo=81&atchmnflNo=204211"
         ]
       },
@@ -2447,31 +1327,8 @@
         "lastVerifiedAt": "2026-09-06",
         "reasonDetail": "앱 목록·검색에는 노출되지만 좌표가 확정되지 않아 지도 마커(핀)가 숨겨진 상태입니다.",
         "sourceUrls": [
-          "https://www.yangju.go.kr/health/selectBbsNttView.do?key=2716&bbsNo=81&nttNo=208699",
+          "https://www.yangju.go.kr/health/selectBbsNttView.do?key=2716&bbsNo=81&nttNo=210303",
           "https://www.yangju.go.kr/health/downloadBbsFile.do?key=2716&bbsNo=81&atchmnflNo=204211"
-        ]
-      },
-      {
-        "id": "backlog-unpinned-seed-183b9bae6a59",
-        "backlogGroup": "UNPINNED_IN_APP",
-        "backlogLabel": "앱 노출 중 · 지도 핀 미확정",
-        "severity": "amber",
-        "businessId": "biz-c7e81086d88c48d18b906f595189f5e2",
-        "canonicalRowNumber": 374,
-        "businessName": "비비큐 파주운정스타필드점",
-        "sido": "경기도",
-        "district": "파주시",
-        "roadAddress": "파주시 경의로1240번길 14-11 (와동동)",
-        "category": "음식",
-        "benefitDescription": "군 장병·사회복무요원 대상 10% 이상 할인 또는 상응 서비스",
-        "sourceType": "LOCAL_GOV",
-        "benefitStatus": "ACTIVE",
-        "coordStatus": "재확인 필요",
-        "lastVerifiedAt": "2026-11-22",
-        "reasonDetail": "앱 목록·검색에는 노출되지만 좌표가 확정되지 않아 지도 마커(핀)가 숨겨진 상태입니다.",
-        "sourceUrls": [
-          "https://www.paju.go.kr/www/www_02/health/health_03/health_03_09/health_03_09_01.jsp",
-          "https://www.paju.go.kr/user/soldier/BD_discountStoreList.do?q_ctgCd=1001"
         ]
       },
       {
@@ -3108,97 +1965,6 @@
         ]
       },
       {
-        "id": "backlog-held-109-biz-48a47f1d92744e25abeed21611f93aae",
-        "backlogGroup": "COORD_RECHECK",
-        "backlogLabel": "공식 출처 · 좌표 재확인 필요",
-        "severity": "amber",
-        "businessId": "biz-48a47f1d92744e25abeed21611f93aae",
-        "canonicalRowNumber": 109,
-        "businessName": "이승옥 냉 돈돼지",
-        "sido": "경기도",
-        "district": "파주시",
-        "roadAddress": "파주시 평화로 8 (금촌동)",
-        "category": "음식",
-        "benefitDescription": "10%할인",
-        "sourceType": "지자체 공식 자료",
-        "benefitStatus": "이용 가능",
-        "coordStatus": "재확인 필요",
-        "lastVerifiedAt": "2026-08-15",
-        "reasonDetail": "파주시 실시간 현황에 등재; 2026-01-14 공공데이터 필드로 보강; 원 공공데이터 기준일 2026-01-14",
-        "sourceUrls": [
-          "https://www.paju.go.kr/user/soldier/BD_discountStoreList.do?q_ctgCd=1001"
-        ]
-      },
-      {
-        "id": "backlog-held-121-biz-cc9a55a3e691460494c547d704f17b0c",
-        "backlogGroup": "OUTDATED_OR_OCR",
-        "backlogLabel": "공식 공고 재확인 · OCR 보류",
-        "severity": "amber",
-        "businessId": "biz-cc9a55a3e691460494c547d704f17b0c",
-        "canonicalRowNumber": 121,
-        "businessName": "까미헤어",
-        "sido": "경기도",
-        "district": "동두천시",
-        "roadAddress": "경기도 동두천시 평화로2261번길 52(지행동)",
-        "category": "미용·뷰티",
-        "benefitDescription": "커트 5,000원",
-        "sourceType": "지자체 공식 자료",
-        "benefitStatus": "이용 가능",
-        "coordStatus": "확인 완료",
-        "lastVerifiedAt": "2026-08-15",
-        "reasonDetail": "사용자 제공 확장 파일 중 동두천시 공식 출처 행을 정규화",
-        "sourceUrls": [
-          "https://www.ddc.go.kr/ddc/contents.do?key=1570",
-          "https://map.naver.com/p/search/%EA%B9%8C%EB%AF%B8%ED%97%A4%EC%96%B4%20%EA%B2%BD%EA%B8%B0%EB%8F%84%20%EB%8F%99%EB%91%90%EC%B2%9C%EC%8B%9C%20%ED%8F%89%ED%99%94%EB%A1%9C2261%EB%B2%88%EA%B8%B8%2052"
-        ]
-      },
-      {
-        "id": "backlog-held-128-biz-6a6a53485c4543689adf4cce08c79a2c",
-        "backlogGroup": "OUTDATED_OR_OCR",
-        "backlogLabel": "공식 공고 재확인 · OCR 보류",
-        "severity": "amber",
-        "businessId": "biz-6a6a53485c4543689adf4cce08c79a2c",
-        "canonicalRowNumber": 128,
-        "businessName": "샤론의꽃 미용아카데미",
-        "sido": "경기도",
-        "district": "동두천시",
-        "roadAddress": "경기도 동두천시 중앙로7번길 15(송내동)",
-        "category": "미용·뷰티",
-        "benefitDescription": "커트 20%",
-        "sourceType": "지자체 공식 자료",
-        "benefitStatus": "이용 가능",
-        "coordStatus": "확인 완료",
-        "lastVerifiedAt": "2026-08-15",
-        "reasonDetail": "사용자 제공 확장 파일 중 동두천시 공식 출처 행을 정규화",
-        "sourceUrls": [
-          "https://www.ddc.go.kr/ddc/contents.do?key=1570",
-          "https://map.naver.com/p/search/%EC%83%A4%EB%A1%A0%EC%9D%98%EA%BD%83%20%EB%AF%B8%EC%9A%A9%EC%95%84%EC%B9%B4%EB%8D%B0%EB%AF%B8%20%EA%B2%BD%EA%B8%B0%EB%8F%84%20%EB%8F%99%EB%91%90%EC%B2%9C%EC%8B%9C%20%EC%A4%91%EC%95%99%EB%A1%9C7%EB%B2%88%EA%B8%B8%2015%20%ED%8C%AC%ED%83%80%EC%9B%94%EB%93%9C"
-        ]
-      },
-      {
-        "id": "backlog-held-129-biz-6c70c2f53b09467988ac2613e899d888",
-        "backlogGroup": "OUTDATED_OR_OCR",
-        "backlogLabel": "공식 공고 재확인 · OCR 보류",
-        "severity": "amber",
-        "businessId": "biz-6c70c2f53b09467988ac2613e899d888",
-        "canonicalRowNumber": 129,
-        "businessName": "세아떼바버샵",
-        "sido": "경기도",
-        "district": "동두천시",
-        "roadAddress": "경기도 동두천시 이담로89, 상가동 106호(지행동)",
-        "category": "미용·뷰티",
-        "benefitDescription": "카드 5%, 현금 10%",
-        "sourceType": "지자체 공식 자료",
-        "benefitStatus": "이용 가능",
-        "coordStatus": "확인 완료",
-        "lastVerifiedAt": "2026-08-15",
-        "reasonDetail": "사용자 제공 확장 파일 중 동두천시 공식 출처 행을 정규화",
-        "sourceUrls": [
-          "https://www.ddc.go.kr/ddc/contents.do?key=1570",
-          "https://map.naver.com/p/search/%EC%84%B8%EC%95%84%EB%96%BC%EB%B0%94%EB%B2%84%EC%83%B5%20%EA%B2%BD%EA%B8%B0%EB%8F%84%20%EB%8F%99%EB%91%90%EC%B2%9C%EC%8B%9C%20%EC%9D%B4%EB%8B%B4%EB%A1%9C%2089%20%EC%A7%80%ED%96%89%EC%97%AD%20%EB%8F%99%EC%9B%90%EB%B2%A0%EB%84%A4%EC%8A%A4%ED%8A%B8%20%EC%95%84%ED%8C%8C%ED%8A%B8"
-        ]
-      },
-      {
         "id": "backlog-held-137-biz-f1e6ade51d424d4484114a3482518561",
         "backlogGroup": "OUTDATED_OR_OCR",
         "backlogLabel": "공식 공고 재확인 · OCR 보류",
@@ -3219,75 +1985,6 @@
         "sourceUrls": [
           "https://www.ddc.go.kr/ddc/contents.do?key=1570",
           "https://map.naver.com/p/search/%EC%9E%94%EB%94%94%EC%9D%B4%EB%B0%9C%EA%B4%80%20%EA%B2%BD%EA%B8%B0%EB%8F%84%20%EB%8F%99%EB%91%90%EC%B2%9C%EC%8B%9C%20%EC%A4%91%EC%95%99%EB%A1%9C%20369"
-        ]
-      },
-      {
-        "id": "backlog-held-139-biz-aadc40090c23420db178bc96bf85134b",
-        "backlogGroup": "OUTDATED_OR_OCR",
-        "backlogLabel": "공식 공고 재확인 · OCR 보류",
-        "severity": "amber",
-        "businessId": "biz-aadc40090c23420db178bc96bf85134b",
-        "canonicalRowNumber": 139,
-        "businessName": "정헤어샾",
-        "sido": "경기도",
-        "district": "동두천시",
-        "roadAddress": "경기도 동두천시 동광로83-1(생연동)",
-        "category": "미용·뷰티",
-        "benefitDescription": "커트 1,000원",
-        "sourceType": "지자체 공식 자료",
-        "benefitStatus": "이용 가능",
-        "coordStatus": "확인 완료",
-        "lastVerifiedAt": "2026-08-15",
-        "reasonDetail": "사용자 제공 확장 파일 중 동두천시 공식 출처 행을 정규화",
-        "sourceUrls": [
-          "https://www.ddc.go.kr/ddc/contents.do?key=1570",
-          "https://map.naver.com/p/search/%EC%A0%95%ED%97%A4%EC%96%B4%EC%83%BE%20%EA%B2%BD%EA%B8%B0%EB%8F%84%20%EB%8F%99%EB%91%90%EC%B2%9C%EC%8B%9C%20%EB%8F%99%EA%B4%91%EB%A1%9C%2083-1"
-        ]
-      },
-      {
-        "id": "backlog-held-140-biz-c56a40cec882477cac47efd13901c7dd",
-        "backlogGroup": "OUTDATED_OR_OCR",
-        "backlogLabel": "공식 공고 재확인 · OCR 보류",
-        "severity": "amber",
-        "businessId": "biz-c56a40cec882477cac47efd13901c7dd",
-        "canonicalRowNumber": 140,
-        "businessName": "제이제이 남성컷트전문",
-        "sido": "경기도",
-        "district": "동두천시",
-        "roadAddress": "경기도 동두천시 평화로2530번길 30(보산동)",
-        "category": "미용·뷰티",
-        "benefitDescription": "커트 2,000원",
-        "sourceType": "지자체 공식 자료",
-        "benefitStatus": "이용 가능",
-        "coordStatus": "확인 완료",
-        "lastVerifiedAt": "2026-08-15",
-        "reasonDetail": "사용자 제공 확장 파일 중 동두천시 공식 출처 행을 정규화",
-        "sourceUrls": [
-          "https://www.ddc.go.kr/ddc/contents.do?key=1570",
-          "https://map.naver.com/p/search/%EC%A0%9C%EC%9D%B4%EC%A0%9C%EC%9D%B4%20%EB%82%A8%EC%84%B1%EC%BB%B7%ED%8A%B8%EC%A0%84%EB%AC%B8%20%EA%B2%BD%EA%B8%B0%EB%8F%84%20%EB%8F%99%EB%91%90%EC%B2%9C%EC%8B%9C%20%ED%8F%89%ED%99%94%EB%A1%9C2530%EB%B2%88%EA%B8%B8%2030"
-        ]
-      },
-      {
-        "id": "backlog-held-141-biz-38b9c5f4b8ba459fa96e1ab936df926d",
-        "backlogGroup": "OUTDATED_OR_OCR",
-        "backlogLabel": "공식 공고 재확인 · OCR 보류",
-        "severity": "amber",
-        "businessId": "biz-38b9c5f4b8ba459fa96e1ab936df926d",
-        "canonicalRowNumber": 141,
-        "businessName": "젠틀맨",
-        "sido": "경기도",
-        "district": "동두천시",
-        "roadAddress": "경기도 동두천시 중앙로362번길 8(생연동)",
-        "category": "미용·뷰티",
-        "benefitDescription": "커트 2,000원",
-        "sourceType": "지자체 공식 자료",
-        "benefitStatus": "이용 가능",
-        "coordStatus": "확인 완료",
-        "lastVerifiedAt": "2026-08-15",
-        "reasonDetail": "사용자 제공 확장 파일 중 동두천시 공식 출처 행을 정규화",
-        "sourceUrls": [
-          "https://www.ddc.go.kr/ddc/contents.do?key=1570",
-          "https://map.naver.com/p/search/%EC%A0%A0%ED%8B%80%EB%A7%A8%20%EA%B2%BD%EA%B8%B0%EB%8F%84%20%EB%8F%99%EB%91%90%EC%B2%9C%EC%8B%9C%20%EC%A4%91%EC%95%99%EB%A1%9C362%EB%B2%88%EA%B8%B8%208"
         ]
       },
       {
@@ -3334,298 +2031,6 @@
         "sourceUrls": [
           "https://www.ddc.go.kr/ddc/contents.do?key=1570",
           "https://map.naver.com/p/search/%EC%BF%A8%ED%97%A4%EC%96%B4%EC%83%B5%20%EA%B2%BD%EA%B8%B0%EB%8F%84%20%EB%8F%99%EB%91%90%EC%B2%9C%EC%8B%9C%20%EC%A4%91%EC%95%99%EB%A1%9C%20311"
-        ]
-      },
-      {
-        "id": "backlog-held-146-biz-f43a7d699aa443b09930968258abe3f2",
-        "backlogGroup": "OUTDATED_OR_OCR",
-        "backlogLabel": "공식 공고 재확인 · OCR 보류",
-        "severity": "amber",
-        "businessId": "biz-f43a7d699aa443b09930968258abe3f2",
-        "canonicalRowNumber": 146,
-        "businessName": "하니머리나라",
-        "sido": "경기도",
-        "district": "동두천시",
-        "roadAddress": "경기도 동두천시 삼육사로1002번길 97(지행동)",
-        "category": "미용·뷰티",
-        "benefitDescription": "커트 1,000원",
-        "sourceType": "지자체 공식 자료",
-        "benefitStatus": "이용 가능",
-        "coordStatus": "확인 완료",
-        "lastVerifiedAt": "2026-08-15",
-        "reasonDetail": "사용자 제공 확장 파일 중 동두천시 공식 출처 행을 정규화",
-        "sourceUrls": [
-          "https://www.ddc.go.kr/ddc/contents.do?key=1570",
-          "https://map.naver.com/p/search/%ED%95%98%EB%8B%88%EB%A8%B8%EB%A6%AC%EB%82%98%EB%9D%BC%20%EA%B2%BD%EA%B8%B0%EB%8F%84%20%EB%8F%99%EB%91%90%EC%B2%9C%EC%8B%9C%20%EC%82%BC%EC%9C%A1%EC%82%AC%EB%A1%9C1002%EB%B2%88%EA%B8%B8%2097%20%EC%A7%80%ED%96%89%EC%A3%BC%EA%B3%B5%EC%95%84%ED%8C%8C%ED%8A%B81%EB%8B%A8%EC%A7%80"
-        ]
-      },
-      {
-        "id": "backlog-held-147-biz-12757a0caddd4c2a8a1212bf6010ec9c",
-        "backlogGroup": "OUTDATED_OR_OCR",
-        "backlogLabel": "공식 공고 재확인 · OCR 보류",
-        "severity": "amber",
-        "businessId": "biz-12757a0caddd4c2a8a1212bf6010ec9c",
-        "canonicalRowNumber": 147,
-        "businessName": "헤어고",
-        "sido": "경기도",
-        "district": "동두천시",
-        "roadAddress": "경기도 동두천시 중앙로230-1, 1층(생연동)",
-        "category": "미용·뷰티",
-        "benefitDescription": "커트 20%",
-        "sourceType": "지자체 공식 자료",
-        "benefitStatus": "이용 가능",
-        "coordStatus": "확인 완료",
-        "lastVerifiedAt": "2026-08-15",
-        "reasonDetail": "사용자 제공 확장 파일 중 동두천시 공식 출처 행을 정규화",
-        "sourceUrls": [
-          "https://www.ddc.go.kr/ddc/contents.do?key=1570",
-          "https://map.naver.com/p/search/%ED%97%A4%EC%96%B4%EA%B3%A0%20%EA%B2%BD%EA%B8%B0%EB%8F%84%20%EB%8F%99%EB%91%90%EC%B2%9C%EC%8B%9C%20%EC%A4%91%EC%95%99%EB%A1%9C%20230-1"
-        ]
-      },
-      {
-        "id": "backlog-held-149-biz-c6644231b0004c08bd4f3871a5309858",
-        "backlogGroup": "OUTDATED_OR_OCR",
-        "backlogLabel": "공식 공고 재확인 · OCR 보류",
-        "severity": "amber",
-        "businessId": "biz-c6644231b0004c08bd4f3871a5309858",
-        "canonicalRowNumber": 149,
-        "businessName": "헤어뱅크",
-        "sido": "경기도",
-        "district": "동두천시",
-        "roadAddress": "경기도 동두천시 중앙로297, 1층 104호(생연동)",
-        "category": "미용·뷰티",
-        "benefitDescription": "커트 2,000원",
-        "sourceType": "지자체 공식 자료",
-        "benefitStatus": "이용 가능",
-        "coordStatus": "확인 완료",
-        "lastVerifiedAt": "2026-08-15",
-        "reasonDetail": "사용자 제공 확장 파일 중 동두천시 공식 출처 행을 정규화",
-        "sourceUrls": [
-          "https://www.ddc.go.kr/ddc/contents.do?key=1570",
-          "https://map.naver.com/p/search/%ED%97%A4%EC%96%B4%EB%B1%85%ED%81%AC%20%EA%B2%BD%EA%B8%B0%EB%8F%84%20%EB%8F%99%EB%91%90%EC%B2%9C%EC%8B%9C%20%EC%A4%91%EC%95%99%EB%A1%9C%20297"
-        ]
-      },
-      {
-        "id": "backlog-held-150-biz-e3efab0dac814bb0ab0e5425288f6879",
-        "backlogGroup": "OUTDATED_OR_OCR",
-        "backlogLabel": "공식 공고 재확인 · OCR 보류",
-        "severity": "amber",
-        "businessId": "biz-e3efab0dac814bb0ab0e5425288f6879",
-        "canonicalRowNumber": 150,
-        "businessName": "헤어카페",
-        "sido": "경기도",
-        "district": "동두천시",
-        "roadAddress": "경기도 동두천시 행선로110번길 9, 상가동 102호(생연동)",
-        "category": "미용·뷰티",
-        "benefitDescription": "커트 10%",
-        "sourceType": "지자체 공식 자료",
-        "benefitStatus": "이용 가능",
-        "coordStatus": "확인 완료",
-        "lastVerifiedAt": "2026-08-15",
-        "reasonDetail": "사용자 제공 확장 파일 중 동두천시 공식 출처 행을 정규화",
-        "sourceUrls": [
-          "https://www.ddc.go.kr/ddc/contents.do?key=1570",
-          "https://map.naver.com/p/search/%ED%97%A4%EC%96%B4%EC%B9%B4%ED%8E%98%20%EA%B2%BD%EA%B8%B0%EB%8F%84%20%EB%8F%99%EB%91%90%EC%B2%9C%EC%8B%9C%20%ED%96%89%EC%84%A0%EB%A1%9C110%EB%B2%88%EA%B8%B8%209%20%ED%9C%B4%EB%A8%BC%EC%8B%9C%EC%95%84"
-        ]
-      },
-      {
-        "id": "backlog-held-153-biz-69dbe2e577f3425fa2b6c21536f1a60c",
-        "backlogGroup": "OUTDATED_OR_OCR",
-        "backlogLabel": "공식 공고 재확인 · OCR 보류",
-        "severity": "amber",
-        "businessId": "biz-69dbe2e577f3425fa2b6c21536f1a60c",
-        "canonicalRowNumber": 153,
-        "businessName": "강스시",
-        "sido": "경기도",
-        "district": "동두천시",
-        "roadAddress": "경기도 동두천시 어수로83번길 38, 1층(생연동)",
-        "category": "음식",
-        "benefitDescription": "메뉴당 1,000원",
-        "sourceType": "지자체 공식 자료",
-        "benefitStatus": "이용 가능",
-        "coordStatus": "확인 완료",
-        "lastVerifiedAt": "2026-08-15",
-        "reasonDetail": "사용자 제공 확장 파일 중 동두천시 공식 출처 행을 정규화",
-        "sourceUrls": [
-          "https://www.ddc.go.kr/ddc/contents.do?key=1570",
-          "https://map.naver.com/p/search/%EA%B0%95%EC%8A%A4%EC%8B%9C%20%EA%B2%BD%EA%B8%B0%EB%8F%84%20%EB%8F%99%EB%91%90%EC%B2%9C%EC%8B%9C%20%EC%96%B4%EC%88%98%EB%A1%9C83%EB%B2%88%EA%B8%B8%2038"
-        ]
-      },
-      {
-        "id": "backlog-held-165-biz-cf8b6521bf42441494563b518d8b6419",
-        "backlogGroup": "OUTDATED_OR_OCR",
-        "backlogLabel": "공식 공고 재확인 · OCR 보류",
-        "severity": "amber",
-        "businessId": "biz-cf8b6521bf42441494563b518d8b6419",
-        "canonicalRowNumber": 165,
-        "businessName": "소요산명품한우식당",
-        "sido": "경기도",
-        "district": "동두천시",
-        "roadAddress": "경기도 동두천시 평화로2910번길 1(상봉암동)",
-        "category": "음식",
-        "benefitDescription": "5% 및 음료 서비스",
-        "sourceType": "지자체 공식 자료",
-        "benefitStatus": "이용 가능",
-        "coordStatus": "확인 완료",
-        "lastVerifiedAt": "2026-08-15",
-        "reasonDetail": "사용자 제공 확장 파일 중 동두천시 공식 출처 행을 정규화",
-        "sourceUrls": [
-          "https://www.ddc.go.kr/ddc/contents.do?key=1570",
-          "https://map.naver.com/p/search/%EC%86%8C%EC%9A%94%EC%82%B0%EB%AA%85%ED%92%88%ED%95%9C%EC%9A%B0%EC%8B%9D%EB%8B%B9%20%EA%B2%BD%EA%B8%B0%EB%8F%84%20%EB%8F%99%EB%91%90%EC%B2%9C%EC%8B%9C%20%ED%8F%89%ED%99%94%EB%A1%9C2910%EB%B2%88%EA%B8%B8%201"
-        ]
-      },
-      {
-        "id": "backlog-held-211-biz-8c7509ddc33d428e90873857e4f84ef6",
-        "backlogGroup": "COORD_RECHECK",
-        "backlogLabel": "공식 출처 · 좌표 재확인 필요",
-        "severity": "amber",
-        "businessId": "biz-8c7509ddc33d428e90873857e4f84ef6",
-        "canonicalRowNumber": 211,
-        "businessName": "별하(BYULHA)",
-        "sido": "경기도",
-        "district": "파주시",
-        "roadAddress": "파주시 문산읍 방촌로 1744 (파주힐스테이트1차) 에이상가동 지하1층 104호",
-        "category": "음식",
-        "benefitDescription": "5%할인",
-        "sourceType": "지자체 공식 자료",
-        "benefitStatus": "이용 가능",
-        "coordStatus": "재확인 필요",
-        "lastVerifiedAt": "2026-08-15",
-        "reasonDetail": "파주시 실시간 현황에 등재; 2026-01-14 공공데이터 필드로 보강; 원 공공데이터 기준일 2026-01-14",
-        "sourceUrls": [
-          "https://www.paju.go.kr/user/soldier/BD_discountStoreList.do?q_ctgCd=1001"
-        ]
-      },
-      {
-        "id": "backlog-held-216-biz-196e47fb8045417facab14fd36ca1083",
-        "backlogGroup": "COORD_RECHECK",
-        "backlogLabel": "공식 출처 · 좌표 재확인 필요",
-        "severity": "amber",
-        "businessId": "biz-196e47fb8045417facab14fd36ca1083",
-        "canonicalRowNumber": 216,
-        "businessName": "숯불에닭 문산점",
-        "sido": "경기도",
-        "district": "파주시",
-        "roadAddress": "파주시 문산읍 문산로40번길 41 상가 118호, 119호",
-        "category": "음식",
-        "benefitDescription": "사이드 메뉴 서비스",
-        "sourceType": "지자체 공식 자료",
-        "benefitStatus": "이용 가능",
-        "coordStatus": "재확인 필요",
-        "lastVerifiedAt": "2026-08-15",
-        "reasonDetail": "파주시 실시간 현황에 등재; 2026-01-14 공공데이터 필드로 보강; 원 공공데이터 기준일 2026-01-14",
-        "sourceUrls": [
-          "https://www.paju.go.kr/user/soldier/BD_discountStoreList.do?q_ctgCd=1001"
-        ]
-      },
-      {
-        "id": "backlog-held-230-biz-392b0abe03094f1ab76af65b5e9cf2f8",
-        "backlogGroup": "COORD_RECHECK",
-        "backlogLabel": "공식 출처 · 좌표 재확인 필요",
-        "severity": "amber",
-        "businessId": "biz-392b0abe03094f1ab76af65b5e9cf2f8",
-        "canonicalRowNumber": 230,
-        "businessName": "더벅머리",
-        "sido": "경기도",
-        "district": "파주시",
-        "roadAddress": "파주시 법원읍 사임당로 864 1층",
-        "category": "미용·뷰티",
-        "benefitDescription": "10% 할인",
-        "sourceType": "지자체 공식 자료",
-        "benefitStatus": "이용 가능",
-        "coordStatus": "재확인 필요",
-        "lastVerifiedAt": "2026-08-15",
-        "reasonDetail": "파주시 실시간 현황에 등재; 2026-01-14 공공데이터 필드로 보강; 원 공공데이터 기준일 2026-01-14",
-        "sourceUrls": [
-          "https://www.paju.go.kr/user/soldier/BD_discountStoreList.do?q_ctgCd=1004"
-        ]
-      },
-      {
-        "id": "backlog-held-236-biz-ad34d881bd8946639d1a354a70e13ef2",
-        "backlogGroup": "COORD_RECHECK",
-        "backlogLabel": "공식 출처 · 좌표 재확인 필요",
-        "severity": "amber",
-        "businessId": "biz-ad34d881bd8946639d1a354a70e13ef2",
-        "canonicalRowNumber": 236,
-        "businessName": "이혜숙헤어",
-        "sido": "경기도",
-        "district": "파주시",
-        "roadAddress": "파주시 법원읍 사임당로 839 1층",
-        "category": "미용·뷰티",
-        "benefitDescription": "10% 할인",
-        "sourceType": "지자체 공식 자료",
-        "benefitStatus": "이용 가능",
-        "coordStatus": "재확인 필요",
-        "lastVerifiedAt": "2026-08-15",
-        "reasonDetail": "파주시 실시간 현황에 등재; 2026-01-14 공공데이터 필드로 보강; 원 공공데이터 기준일 2026-01-14",
-        "sourceUrls": [
-          "https://www.paju.go.kr/user/soldier/BD_discountStoreList.do?q_ctgCd=1004"
-        ]
-      },
-      {
-        "id": "backlog-held-254-biz-f8ca0b9fb4034eec9d4acdd5b32db861",
-        "backlogGroup": "COORD_RECHECK",
-        "backlogLabel": "공식 출처 · 좌표 재확인 필요",
-        "severity": "amber",
-        "businessId": "biz-f8ca0b9fb4034eec9d4acdd5b32db861",
-        "canonicalRowNumber": 254,
-        "businessName": "장단콩콩사임당두부 3호점",
-        "sido": "경기도",
-        "district": "파주시",
-        "roadAddress": "파주시 법원읍 애룡길 179-6 1층",
-        "category": "음식",
-        "benefitDescription": "10% 할인",
-        "sourceType": "지자체 공식 자료",
-        "benefitStatus": "이용 가능",
-        "coordStatus": "재확인 필요",
-        "lastVerifiedAt": "2026-08-15",
-        "reasonDetail": "파주시 실시간 현황에 등재; 2026-01-14 공공데이터 필드로 보강; 원 공공데이터 기준일 2026-01-14",
-        "sourceUrls": [
-          "https://www.paju.go.kr/user/soldier/BD_discountStoreList.do?q_ctgCd=1001"
-        ]
-      },
-      {
-        "id": "backlog-held-262-biz-6e46d5f2fb354363aad9bd9c88a1d6a9",
-        "backlogGroup": "COORD_RECHECK",
-        "backlogLabel": "공식 출처 · 좌표 재확인 필요",
-        "severity": "amber",
-        "businessId": "biz-6e46d5f2fb354363aad9bd9c88a1d6a9",
-        "canonicalRowNumber": 262,
-        "businessName": "7042 카페",
-        "sido": "경기도",
-        "district": "파주시",
-        "roadAddress": "파주시 법원읍 사임당로770번길 27 1층",
-        "category": "카페",
-        "benefitDescription": "10% 할인",
-        "sourceType": "지자체 공식 자료",
-        "benefitStatus": "이용 가능",
-        "coordStatus": "재확인 필요",
-        "lastVerifiedAt": "2026-08-15",
-        "reasonDetail": "파주시 실시간 현황에 등재; 2026-01-14 공공데이터 필드로 보강; 원 공공데이터 기준일 2026-01-14",
-        "sourceUrls": [
-          "https://www.paju.go.kr/user/soldier/BD_discountStoreList.do?q_ctgCd=1001"
-        ]
-      },
-      {
-        "id": "backlog-held-264-biz-a23a8564746d48ffbba3218453a530e1",
-        "backlogGroup": "COORD_RECHECK",
-        "backlogLabel": "공식 출처 · 좌표 재확인 필요",
-        "severity": "amber",
-        "businessId": "biz-a23a8564746d48ffbba3218453a530e1",
-        "canonicalRowNumber": 264,
-        "businessName": "커피먹고가세",
-        "sido": "경기도",
-        "district": "파주시",
-        "roadAddress": "파주시 법원읍 애룡길 179-11 1층",
-        "category": "카페",
-        "benefitDescription": "10% 할인",
-        "sourceType": "지자체 공식 자료",
-        "benefitStatus": "이용 가능",
-        "coordStatus": "재확인 필요",
-        "lastVerifiedAt": "2026-08-15",
-        "reasonDetail": "파주시 실시간 현황에 등재; 2026-01-14 공공데이터 필드로 보강; 원 공공데이터 기준일 2026-01-14",
-        "sourceUrls": [
-          "https://www.paju.go.kr/user/soldier/BD_discountStoreList.do?q_ctgCd=1001"
         ]
       },
       {
@@ -4441,29 +2846,6 @@
         ]
       },
       {
-        "id": "backlog-held-343-biz-b340a9bf66da49cd9f1f692efa602e9f",
-        "backlogGroup": "OUTDATED_OR_OCR",
-        "backlogLabel": "공식 공고 재확인 · OCR 보류",
-        "severity": "amber",
-        "businessId": "biz-b340a9bf66da49cd9f1f692efa602e9f",
-        "canonicalRowNumber": 343,
-        "businessName": "김삿갓토종순대국",
-        "sido": "경기도",
-        "district": "양주시",
-        "roadAddress": "경기도 양주시 평화로 1556",
-        "category": "음식",
-        "benefitDescription": "군 장병 대상 상시 할인(할인율·적용 품목은 업소별 상이, 방문 전 문의)",
-        "sourceType": "지자체 공식 자료",
-        "benefitStatus": "이용 가능",
-        "coordStatus": "확인 완료",
-        "lastVerifiedAt": "2026-08-15",
-        "reasonDetail": "기간 한정 특별할인 22개소는 제외하고 상시 참여 32개소만 수록",
-        "sourceUrls": [
-          "https://www.yangju.go.kr/health/downloadBbsFile.do?key=2716&bbsNo=81&atchmnflNo=204211",
-          "https://map.naver.com/p/search/%EA%B9%80%EC%82%BF%EA%B0%93%ED%86%A0%EC%A2%85%EC%88%9C%EB%8C%80%EA%B5%AD%20%EA%B2%BD%EA%B8%B0%EB%8F%84%20%EC%96%91%EC%A3%BC%EC%8B%9C%20%ED%8F%89%ED%99%94%EB%A1%9C%201556"
-        ]
-      },
-      {
         "id": "backlog-held-347-biz-c1c6cc25797a4754b355d36e5261c1b4",
         "backlogGroup": "OUTDATED_OR_OCR",
         "backlogLabel": "공식 공고 재확인 · OCR 보류",
@@ -4487,29 +2869,6 @@
         ]
       },
       {
-        "id": "backlog-held-361-biz-b959defb515746fc95ea4ae0a9d499f5",
-        "backlogGroup": "OUTDATED_OR_OCR",
-        "backlogLabel": "공식 공고 재확인 · OCR 보류",
-        "severity": "amber",
-        "businessId": "biz-b959defb515746fc95ea4ae0a9d499f5",
-        "canonicalRowNumber": 361,
-        "businessName": "장어천국",
-        "sido": "경기도",
-        "district": "양주시",
-        "roadAddress": "경기도 양주시 어하고개로 1, (1층일부, 2층일부)",
-        "category": "음식",
-        "benefitDescription": "군 장병 대상 상시 할인(할인율·적용 품목은 업소별 상이, 방문 전 문의)",
-        "sourceType": "지자체 공식 자료",
-        "benefitStatus": "이용 가능",
-        "coordStatus": "확인 완료",
-        "lastVerifiedAt": "2026-08-15",
-        "reasonDetail": "기간 한정 특별할인 22개소는 제외하고 상시 참여 32개소만 수록",
-        "sourceUrls": [
-          "https://www.yangju.go.kr/health/downloadBbsFile.do?key=2716&bbsNo=81&atchmnflNo=204211",
-          "https://map.naver.com/p/search/%EC%9E%A5%EC%96%B4%EC%B2%9C%EA%B5%AD%20%EA%B2%BD%EA%B8%B0%EB%8F%84%20%EC%96%91%EC%A3%BC%EC%8B%9C%20%EC%96%B4%ED%95%98%EA%B3%A0%EA%B0%9C%EB%A1%9C%201"
-        ]
-      },
-      {
         "id": "backlog-held-366-biz-4b63d53dd7b940e0a54e5be87465b5ad",
         "backlogGroup": "OUTDATED_OR_OCR",
         "backlogLabel": "공식 공고 재확인 · OCR 보류",
@@ -4530,28 +2889,6 @@
         "sourceUrls": [
           "https://www.yangju.go.kr/health/downloadBbsFile.do?key=2716&bbsNo=81&atchmnflNo=204211",
           "https://map.naver.com/p/search/%EC%B5%9C%EA%B0%80%EB%84%A4%EC%96%91%EA%B5%AC%ED%8E%80%EC%B9%98%EB%B3%BC%EC%8B%9C%EB%9E%98%EA%B8%B0%20%EA%B2%BD%EA%B8%B0%EB%8F%84%20%EC%96%91%EC%A3%BC%EC%8B%9C%20%EB%B0%B1%EC%84%9D%EC%9D%8D%20%ED%98%B8%EB%AA%85%EB%A1%9C%2051"
-        ]
-      },
-      {
-        "id": "backlog-held-375-biz-4e4c488ff8e346798f95f77b6e332bca",
-        "backlogGroup": "COORD_RECHECK",
-        "backlogLabel": "공식 출처 · 좌표 재확인 필요",
-        "severity": "amber",
-        "businessId": "biz-4e4c488ff8e346798f95f77b6e332bca",
-        "canonicalRowNumber": 375,
-        "businessName": "삼산회관 파주운정가람마을점",
-        "sido": "경기도",
-        "district": "파주시",
-        "roadAddress": "파주시 가람로51번길 16-30 (와동동) 102호",
-        "category": "음식",
-        "benefitDescription": "10% 할인",
-        "sourceType": "지자체 공식 자료",
-        "benefitStatus": "이용 가능",
-        "coordStatus": "재확인 필요",
-        "lastVerifiedAt": "2026-08-15",
-        "reasonDetail": "파주시 실시간 현황에 등재; 2026-01-14 공공데이터 필드로 보강; 원 공공데이터 기준일 2026-01-14",
-        "sourceUrls": [
-          "https://www.paju.go.kr/user/soldier/BD_discountStoreList.do?q_ctgCd=1001"
         ]
       },
       {
@@ -4621,28 +2958,6 @@
         ]
       },
       {
-        "id": "backlog-held-412-biz-a8a3d087dee942438dd1dd23cccd20af",
-        "backlogGroup": "COORD_RECHECK",
-        "backlogLabel": "공식 출처 · 좌표 재확인 필요",
-        "severity": "amber",
-        "businessId": "biz-a8a3d087dee942438dd1dd23cccd20af",
-        "canonicalRowNumber": 412,
-        "businessName": "애플트리",
-        "sido": "경기도",
-        "district": "파주시",
-        "roadAddress": "파주시 적성면 국사로 293",
-        "category": "카페",
-        "benefitDescription": "10%할인",
-        "sourceType": "지자체 공식 자료",
-        "benefitStatus": "이용 가능",
-        "coordStatus": "재확인 필요",
-        "lastVerifiedAt": "2026-08-15",
-        "reasonDetail": "파주시 실시간 현황에 등재; 2026-01-14 공공데이터 필드로 보강; 원 공공데이터 기준일 2026-01-14",
-        "sourceUrls": [
-          "https://www.paju.go.kr/user/soldier/BD_discountStoreList.do?q_ctgCd=1001"
-        ]
-      },
-      {
         "id": "backlog-held-417-biz-43936bbcd94143e7968565b237c900cf",
         "backlogGroup": "COORD_RECHECK",
         "backlogLabel": "공식 출처 · 좌표 재확인 필요",
@@ -4685,28 +3000,6 @@
         "sourceUrls": [
           "https://blog.naver.com/dahliart/224295421465",
           "https://map.naver.com/p/search/215%EC%B9%B4%ED%8E%98%EC%BA%A0%ED%95%91%EC%9E%A5%20%EA%B2%BD%EA%B8%B0%EB%8F%84%20%ED%8C%8C%EC%A3%BC%EC%8B%9C%20%ED%83%84%ED%98%84%EB%A9%B4%20%EC%83%88%EC%98%A4%EB%A6%AC%EB%A1%9C%20215-91"
-        ]
-      },
-      {
-        "id": "backlog-held-445-biz-5bd12b4353a2444682b9ccf0d1dded05",
-        "backlogGroup": "COORD_RECHECK",
-        "backlogLabel": "공식 출처 · 좌표 재확인 필요",
-        "severity": "amber",
-        "businessId": "biz-5bd12b4353a2444682b9ccf0d1dded05",
-        "canonicalRowNumber": 445,
-        "businessName": "뚱이네",
-        "sido": "경기도",
-        "district": "파주시",
-        "roadAddress": "파주시 파주읍 교육길 45-32 나동 102호",
-        "category": "음식",
-        "benefitDescription": "콜라+공기밥 제공+모든 메뉴 곱빼기",
-        "sourceType": "지자체 공식 자료",
-        "benefitStatus": "이용 가능",
-        "coordStatus": "재확인 필요",
-        "lastVerifiedAt": "2026-08-15",
-        "reasonDetail": "파주시 실시간 현황에 등재; 2026-01-14 공공데이터 필드로 보강; 원 공공데이터 기준일 2026-01-14",
-        "sourceUrls": [
-          "https://www.paju.go.kr/user/soldier/BD_discountStoreList.do?q_ctgCd=1001"
         ]
       },
       {

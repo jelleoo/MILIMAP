@@ -12,7 +12,7 @@ param(
     [string]$OutputCsv,
     [string]$MmaComparisonCsv = '',
     [string]$PajuProgramSourceUrl = 'https://www.paju.go.kr/www/www_02/health/health_03/health_03_09/health_03_09_01.jsp',
-    [string]$YangjuSourceUrl = 'https://www.yangju.go.kr/health/selectBbsNttView.do?key=2716&bbsNo=81&nttNo=208699',
+    [string]$YangjuSourceUrl = 'https://www.yangju.go.kr/health/selectBbsNttView.do?key=2716&bbsNo=81&nttNo=210303',
     [string]$VerifiedOn = '2026-09-06'
 )
 

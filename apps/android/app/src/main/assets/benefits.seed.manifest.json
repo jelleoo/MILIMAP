@@ -1,14 +1,14 @@
 {
   "manifestVersion": 1,
   "seedName": "benefits",
-  "seedVersion": 16,
+  "seedVersion": 17,
   "hashAlgorithm": "SHA-256-LF-UTF8",
-  "generatedAt": "2026-11-30T05:53:06Z",
-  "canonicalCsvSha256": "21d397f55df8570f4ff4d582ecb267dd530dbe71ea2e726cc1255fab8c15ed80",
-  "totalCount": 1264,
-  "exactPinCount": 1247,
-  "unconfirmedCoordinateCount": 17,
-  "seedSha256": "429b4fdd4c30be777bf0a1271e6cfa6ee8bf06618703eff73009d97f5a33a19a",
+  "generatedAt": "2026-12-10T09:11:23Z",
+  "canonicalCsvSha256": "92c8c9a54b320054a88d012c47fce1401ad97cef305d94555886ac4bebe08f4b",
+  "totalCount": 1330,
+  "exactPinCount": 1314,
+  "unconfirmedCoordinateCount": 16,
+  "seedSha256": "ad2b5d5a0eae83538543ec15a986d54b30978a329c00da33955be4e9d9339cb8",
   "manualSeedCount": 0,
   "manualSeedSha256": "e813d564bccbeefe1db875d1c9abb55d63c52b639acc61134a5f1d19cc489b67"
 }

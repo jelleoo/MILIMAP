@@ -62,14 +62,14 @@ POI가 정확하다는 사실만으로 군 혜택이 현재 유효하다고 판�
 
 ## 현재 release seed 기준
 
-2026-11-30 기준 (`seedVersion 16`) Android release seed는 `1,264`건입니다(역사적 2026-09-10 P3 직후 기준은 `249`건 / 핀 `111`건 / `seedVersion 7`, `seedVersion 14` 기준은 `1,018`건 / 핀 `998`건, `seedVersion 15` 기준은 `1,187`건 / 핀 `1,170`건).
+2026-12-10 기준 (`seedVersion 17`) Android release seed는 `1,330`건입니다(역사적 2026-09-10 P3 직후 기준은 `249`건 / 핀 `111`건 / `seedVersion 7`, `seedVersion 14` 기준은 `1,018`건 / 핀 `998`건, `seedVersion 15` 기준은 `1,187`건 / 핀 `1,170`건, `seedVersion 16` 기준은 `1,264`건 / 핀 `1,247`건).
 
-- canonical rows: `1,375` (`data/canonical/capital-area-military-benefits.csv`)
-- release candidates: `1,264` (전부 `ACTIVE`; `PUBLIC_EVIDENCE` 961건 + `LOCAL_GOV` 303건)
-- exact map pins: `1,247` (`98.7%`)
-- coordinate-unconfirmed: `17` (`1.3%`)
-- bundled seed version: `16`
-- 최신 혜택 근거 부족·종료 등으로 release에서 보류된 canonical 행: `111`
+- canonical rows: `1,416` (`data/canonical/capital-area-military-benefits.csv`)
+- release candidates: `1,330` (전부 `ACTIVE`; `PUBLIC_EVIDENCE` 996건 + `LOCAL_GOV` 334건)
+- exact map pins: `1,314` (`98.8%`)
+- coordinate-unconfirmed: `16` (`1.2%`)
+- bundled seed version: `17`
+- 최신 혜택 근거 부족·종료·비공식 출처·스캔 OCR 보류 등으로 release에서 보류된 canonical 행: `86`
 
 정확 지도 핀은 실제 POI 또는 행정안전부 출입구 DB 등 엄격한 근거로 검증된 행만 유지합니다. 좌표가 확정되지 않은 release candidate는 목록/상세에서 유지할 수 있지만 잘못된 지도 핀을 만들기 위해 좌표를 추정하지 않습니다.
 

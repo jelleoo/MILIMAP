@@ -54,7 +54,7 @@ function Get-DdcRoadBuildingKey {
     $address = $address -replace '경기도', ''
     $address = $address -replace '동두천시', ''
     $address = $address -replace '\([^)]*\)', ''
-    $match = [regex]::Match($address, '^(?<road>.+?(?:대로|로|길|거리)(?:\d+번길)?\s*\d+(?:-\d+)?)')
+    $match = [regex]::Match($address, '^(?<road>.+?(?:\d+번길|대로|로|길|거리)\s*\d+(?:-\d+)?)')
     if (-not $match.Success) { return '' }
     return Normalize-DdcAddress $match.Groups['road'].Value
 }

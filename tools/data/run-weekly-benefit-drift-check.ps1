@@ -4,7 +4,8 @@ param(
     [string]$CanonicalCsv = 'data/canonical/capital-area-military-benefits.csv',
     [string]$OutputDirectory = '',
     [string]$MmaListUrl = 'https://open.mma.go.kr/caisGGGS/mmanrsrListAjaxJsonCallNew.json?jbc_cd=&udggeopjong_gbcd=&callback=MmaBenefitList',
-    [int]$TimeoutSeconds = 30,
+    [int]$TimeoutSeconds = 60,
+    [int]$MaxAttempts = 2,
     [string]$StepSummaryPath = '',
     [string]$YangjuAttachmentUrl = '',
     [string]$YangjuControlJsonPath = 'data/canonical/yangju-weekly-baseline.json',
@@ -369,7 +370,8 @@ function Invoke-WeeklyYangjuRequest {
         [uri]$Uri,
         [int]$TimeoutSeconds,
         [int]$MaximumRedirection = 0,
-        [int]$MaxResponseBytes = 20MB
+        [int]$MaxResponseBytes = 20MB,
+        [int]$MaxAttempts = 2
     )
 
     return Invoke-BenefitBoundedHttpsGet `
@@ -378,6 +380,7 @@ function Invoke-WeeklyYangjuRequest {
         -TimeoutSeconds $TimeoutSeconds `
         -MaxResponseBytes $MaxResponseBytes `
         -MaximumRedirection $MaximumRedirection `
+        -MaxAttempts $MaxAttempts `
         -ErrorPrefix 'WEEKLY_YANGJU'
 }
 
@@ -482,6 +485,9 @@ if ([string]::IsNullOrWhiteSpace($OutputDirectory)) {
 if ($TimeoutSeconds -lt 1) {
     throw 'WEEKLY_TIMEOUT_INVALID: -TimeoutSeconds must be >= 1.'
 }
+if ($MaxAttempts -lt 1) {
+    throw 'WEEKLY_MAX_ATTEMPTS_INVALID: -MaxAttempts must be >= 1.'
+}
 
 $repoRoot = [IO.Path]::GetFullPath((Join-Path $PSScriptRoot '../..'))
 $resolvedCanonicalCsv = if ([IO.Path]::IsPathRooted($CanonicalCsv)) { $CanonicalCsv } else { Join-Path $repoRoot $CanonicalCsv }
@@ -502,7 +508,8 @@ try {
         -CanonicalCsv $resolvedCanonicalCsv `
         -OutputCsv $ddcOutCsv `
         -SummaryJson $ddcSummaryJson `
-        -TimeoutSeconds $TimeoutSeconds | Out-Null
+        -TimeoutSeconds $TimeoutSeconds `
+        -MaxAttempts $MaxAttempts | Out-Null
     $ddcSummary = Get-Content -Raw -Encoding utf8 -LiteralPath $ddcSummaryJson | ConvertFrom-Json
     $ddcDecisions = @($ddcSummary.decisions | ForEach-Object { "$($_.decision)=$($_.count)" }) -join ', '
     $sources.Add([pscustomobject][ordered]@{
@@ -534,7 +541,8 @@ try {
         -CanonicalCsv $resolvedCanonicalCsv `
         -OutputCsv $pajuOutCsv `
         -SummaryJson $pajuSummaryJson `
-        -TimeoutSeconds $TimeoutSeconds | Out-Null
+        -TimeoutSeconds $TimeoutSeconds `
+        -MaxAttempts $MaxAttempts | Out-Null
     $pajuSummary = Get-Content -Raw -Encoding utf8 -LiteralPath $pajuSummaryJson | ConvertFrom-Json
     $pajuDecisions = @($pajuSummary.decisions | ForEach-Object { "$($_.decision)=$($_.count)" }) -join ', '
     $sources.Add([pscustomobject][ordered]@{
@@ -569,6 +577,7 @@ try {
         -TimeoutSeconds $TimeoutSeconds `
         -MaxResponseBytes 20MB `
         -MaximumRedirection 0 `
+        -MaxAttempts $MaxAttempts `
         -ErrorPrefix 'WEEKLY_MMA'
     $mmaText = $mmaResp.Text
     $mmaCallback = [System.Web.HttpUtility]::ParseQueryString(([uri]$MmaListUrl).Query)['callback']
@@ -630,12 +639,12 @@ try {
     $yjAttachmentUrl = $YangjuAttachmentUrl
     if ([string]::IsNullOrWhiteSpace($yjAttachmentUrl)) {
         $yjBoardUrl = [uri]'https://www.yangju.go.kr/health/selectBbsNttList.do?key=2716&bbsNo=81&searchCnd=SJ&searchKrwd=%EA%B5%B0%EC%9E%A5%EB%B3%91'
-        $yjBoard = Invoke-WeeklyYangjuRequest -Uri $yjBoardUrl -TimeoutSeconds $TimeoutSeconds
+        $yjBoard = Invoke-WeeklyYangjuRequest -Uri $yjBoardUrl -TimeoutSeconds $TimeoutSeconds -MaxAttempts $MaxAttempts
         $yjNoticeUrl = Find-WeeklyYangjuNoticeUrl -BoardUrl $yjBoardUrl -Html $yjBoard.Text
-        $yjNotice = Invoke-WeeklyYangjuRequest -Uri $yjNoticeUrl -TimeoutSeconds $TimeoutSeconds
+        $yjNotice = Invoke-WeeklyYangjuRequest -Uri $yjNoticeUrl -TimeoutSeconds $TimeoutSeconds -MaxAttempts $MaxAttempts
         $yjAttachmentUrl = Find-WeeklyYangjuAttachmentUrl -NoticeUrl $yjNoticeUrl -Html $yjNotice.Text
     }
-    $yjResp = Invoke-WeeklyYangjuRequest -Uri $yjAttachmentUrl -TimeoutSeconds $TimeoutSeconds -MaximumRedirection $yjRedirectLimit
+    $yjResp = Invoke-WeeklyYangjuRequest -Uri $yjAttachmentUrl -TimeoutSeconds $TimeoutSeconds -MaximumRedirection $yjRedirectLimit -MaxAttempts $MaxAttempts
 
     $yjBytes = [byte[]]$yjResp.Bytes
     $yjCheck = Test-WeeklyYangjuAttachmentDrift -AttachmentBytes $yjBytes -BaselineHash ([string]$yjBaseline.ContentHash) -BaselineByteSize ([long]$yjBaseline.WorkbookByteSize)

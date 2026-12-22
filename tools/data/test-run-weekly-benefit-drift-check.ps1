@@ -265,6 +265,73 @@ Assert-WeeklyThrows {
 Assert-WeeklyThrows {
     Invoke-BenefitBoundedHttpsGet -Uri ([uri]'https://www.ddc.go.kr/ddc/contents.do?key=1570') -MaximumRedirection 1 -ErrorPrefix 'DDC'
 } 'DDC_REDIRECT_NOT_SUPPORTED*' 'Non-zero redirect limit must fail closed'
+Assert-WeeklyThrows {
+    Invoke-BenefitBoundedHttpsGet -Uri ([uri]'https://www.ddc.go.kr/ddc/contents.do?key=1570') -MaxAttempts 0 -ErrorPrefix 'DDC'
+} 'DDC_INVALID_RETRY*' 'Non-positive MaxAttempts must fail closed before dispatch'
+
+# 3d. Bounded HTTPS GET retries transient exceptions/status codes and stops on non-transient errors
+& {
+    $retryState = @{ Calls = 0; Mode = 'wrapped_timeout_then_ok' }
+    function Invoke-WebRequest {
+        [CmdletBinding()]
+        param([uri]$Uri, [hashtable]$Headers, [int]$MaximumRedirection, [int]$TimeoutSec)
+
+        $retryState.Calls += 1
+        switch ($retryState.Mode) {
+            'wrapped_timeout_then_ok' {
+                if ($retryState.Calls -eq 1) {
+                    $inner = [Threading.Tasks.TaskCanceledException]::new('HttpClient.Timeout elapsed')
+                    throw [Management.Automation.MethodInvocationException]::new('Exception calling "Send"', $inner)
+                }
+                return [pscustomobject]@{ StatusCode = 200; Content = 'ok' }
+            }
+            '503_then_ok' {
+                if ($retryState.Calls -eq 1) {
+                    return [pscustomobject]@{ StatusCode = 503; Content = 'unavailable' }
+                }
+                return [pscustomobject]@{ StatusCode = 200; Content = 'ok' }
+            }
+            '404_no_retry' {
+                return [pscustomobject]@{ StatusCode = 404; Content = 'not found' }
+            }
+            'always_timeout' {
+                throw [Threading.Tasks.TaskCanceledException]::new('HttpClient.Timeout elapsed')
+            }
+        }
+    }
+
+    $retryUri = [uri]'https://fixtures.example.invalid/retry-test'
+
+    $retryState.Calls = 0
+    $retryState.Mode = 'wrapped_timeout_then_ok'
+    $r1 = Invoke-BenefitBoundedHttpsGet -Uri $retryUri -TimeoutSeconds 60 -MaxAttempts 2 -RetryDelaySeconds 0 -ErrorPrefix 'RETRY'
+    Assert-WeeklyEqual $r1.StatusCode 200 'Wrapped TaskCanceledException must succeed on retry'
+    Assert-WeeklyEqual $retryState.Calls 2 'Wrapped TaskCanceledException must be retried once'
+
+    $retryState.Calls = 0
+    $retryState.Mode = '503_then_ok'
+    $r2 = Invoke-BenefitBoundedHttpsGet -Uri $retryUri -TimeoutSeconds 60 -MaxAttempts 2 -RetryDelaySeconds 0 -ErrorPrefix 'RETRY'
+    Assert-WeeklyEqual $r2.StatusCode 200 'HTTP 503 must succeed on retry'
+    Assert-WeeklyEqual $retryState.Calls 2 'HTTP 503 must be retried once'
+
+    $retryState.Calls = 0
+    $retryState.Mode = '404_no_retry'
+    Assert-WeeklyThrows {
+        Invoke-BenefitBoundedHttpsGet -Uri $retryUri -TimeoutSeconds 60 -MaxAttempts 2 -RetryDelaySeconds 0 -ErrorPrefix 'RETRY'
+    } 'RETRY_HTTP_FAILED:*404*' 'HTTP 404 must fail immediately without retry'
+    Assert-WeeklyEqual $retryState.Calls 1 'HTTP 404 must not be retried'
+
+    $retryState.Calls = 0
+    $retryState.Mode = 'always_timeout'
+    $exhausted = $false
+    try {
+        Invoke-BenefitBoundedHttpsGet -Uri $retryUri -TimeoutSeconds 60 -MaxAttempts 2 -RetryDelaySeconds 0 -ErrorPrefix 'RETRY' | Out-Null
+    } catch {
+        $exhausted = (Test-BenefitTransientHttpException -Exception $_.Exception)
+    }
+    Assert-WeeklyEqual $exhausted $true 'Exhausted timeout retries must rethrow transient exception'
+    Assert-WeeklyEqual $retryState.Calls 2 'Timeout retry must stop after MaxAttempts'
+}
 
 # 4. Path safety guard rejects writing inside data/ or apps/
 $unsafeRejected = $false

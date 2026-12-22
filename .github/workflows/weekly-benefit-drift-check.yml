@@ -19,7 +19,7 @@ jobs:
   weekly-drift-check:
     if: github.ref == 'refs/heads/dev'
     runs-on: ubuntu-latest
-    timeout-minutes: 15
+    timeout-minutes: 20
     concurrency:
       group: milimap-ops-web-production
       queue: max

@@ -5,7 +5,8 @@ param(
     [string]$OutputCsv,
     [string]$SummaryJson,
     [string]$SourceUrl = 'https://www.ddc.go.kr/ddc/contents.do?key=1570',
-    [int]$TimeoutSeconds = 30
+    [int]$TimeoutSeconds = 60,
+    [int]$MaxAttempts = 2
 )
 
 Set-StrictMode -Version Latest
@@ -197,6 +198,7 @@ if ([string]::IsNullOrWhiteSpace($CanonicalCsv) -or [string]::IsNullOrWhiteSpace
     throw 'CanonicalCsv, OutputCsv, SummaryJson을 모두 지정해 주세요.'
 }
 if ($TimeoutSeconds -le 0) { throw 'TimeoutSeconds는 1 이상이어야 합니다.' }
+if ($MaxAttempts -le 0) { throw 'MaxAttempts는 1 이상이어야 합니다.' }
 
 $allCanonicalRows = @(Import-Csv -LiteralPath $CanonicalCsv -Encoding utf8)
 $canonicalRows = @(
@@ -215,6 +217,7 @@ $response = Invoke-BenefitBoundedHttpsGet `
     -TimeoutSeconds $TimeoutSeconds `
     -MaxResponseBytes 10MB `
     -MaximumRedirection 0 `
+    -MaxAttempts $MaxAttempts `
     -ErrorPrefix 'DDC'
 $officialRows = @(ConvertFrom-DdcOfficialListHtml -Html $response.Text)
 if ($officialRows.Count -eq 0) { throw '동두천 공식 페이지에서 할인업소 표를 읽지 못했습니다.' }
